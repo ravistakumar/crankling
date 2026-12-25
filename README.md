@@ -2,6 +2,8 @@
 
 **Ask any AI for a moving cardboard machine: turn the handle and the scene comes alive.**
 
+**[Open crankling](https://ravistakumar.github.io/crankling/)** on your phone or computer. Nothing to install, no account.
+
 ![A cardboard box with a handle. On top, a paper cat stretches out its paw and tips over a mug with a worried face. Then the front of the box rolls up and shows the cams, rods and levers that move them](docs/demo.gif)
 
 A box, a skewer, some odd-shaped cardboard wheels, and little figures on top that jump, nod, sway or spin. These machines are called automata. The hard part is the shape of the wheels. Your AI thinks up the scene. crankling designs the works, turns them through a whole turn in small steps to see if anything jams, and prints the parts in real size.
@@ -10,10 +12,12 @@ A cat who tips over your mug, every single time. A judge who sleeps through the 
 
 ## Make one
 
-1. Open [`crankling.html`](crankling.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open crankling](https://ravistakumar.github.io/crankling/).
 2. Say what should happen and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back. Turn the handle, both ways, as fast or slow as you like. Press **Open the box** to see how it works.
 4. Print the parts and build it.
+
+The whole app is one file, so you can also keep it: open [`crankling.html`](crankling.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 crankling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
