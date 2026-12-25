@@ -13,8 +13,8 @@ test("reading a recipe twice changes nothing", () => { const r = parseRecipe(EXA
 test("every move in the guide can be read", () => { for (const d of MOVES) assert.ok(parseRecipe({ movers: [{ ...mover, move: { do: d, steps: [[0, 0], [90, 20]] } }] })); });
 test("mistakes are explained, never crash", () => {
   const deep = JSON.parse("[".repeat(3000) + "]".repeat(3000));
-  for (const bad of ["", "hello", "{", '{"movers":', null, undefined, 7, [], {}, { movers: [] }, { movers: "x" }, { movers: [null] }, { movers: [{ ...mover, art: [] }] }, { movers: [{ ...mover, art: deep }] }, { movers: [{ ...mover, move: { do: "fly" } }] }, { movers: Array(5).fill(mover) }, { movers: [mover, mover] }, { movers: [{ ...mover, art: Array(1e5).fill(shape) }] }, { movers: [{ ...mover, move: { do: "lift", steps: [[90, 0], [10, 5]] } }] }, { movers: [{ ...mover, move: { do: "jump", start: 0, end: 30, hold: 29 } }] }, { movers: [{ ...mover, art: [{ shape: "poly", points: [[0, 0]] }] }] }]) {
-    assert.throws(() => parseRecipe(bad), (e) => e instanceof RecipeError && e.problems.length > 0 && e.problems.length <= 12 && e.problems.every((p) => typeof p === "string" && p), JSON.stringify(bad)?.slice(0, 60));
+  for (const [i, bad] of ["", "hello", "{", '{"movers":', null, undefined, 7, [], {}, { movers: [] }, { movers: "x" }, { movers: [null] }, { movers: [{ ...mover, art: [] }] }, { movers: [{ ...mover, art: deep }] }, { movers: [{ ...mover, move: { do: "fly" } }] }, { movers: Array(5).fill(mover) }, { movers: [mover, mover] }, { movers: [{ ...mover, art: Array(1e5).fill(shape) }] }, { movers: [{ ...mover, move: { do: "lift", steps: [[90, 0], [10, 5]] } }] }, { movers: [{ ...mover, move: { do: "jump", start: 0, end: 30, hold: 29 } }] }, { movers: [{ ...mover, art: [{ shape: "poly", points: [[0, 0]] }] }] }].entries()) {
+    assert.throws(() => parseRecipe(bad), (e) => e instanceof RecipeError && e.problems.length > 0 && e.problems.length <= 12 && e.problems.every((p) => typeof p === "string" && p), `mistake ${i + 1}`);
   }
 });
 test("wild numbers either get an explanation or a finite machine", () => {
