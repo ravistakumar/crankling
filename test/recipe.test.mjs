@@ -23,8 +23,9 @@ test("wild numbers either get an explanation or a finite machine", () => {
     const c = check(r); assert.ok(c.problems.every((p) => !/NaN|undefined|Infinity/.test(p)), c.problems.join()); if (c.works) assert.ok(c.sim.every((s) => s.lift.every(Number.isFinite) && s.angle.every(Number.isFinite)));
   }
 });
-test("the heaviest allowed recipe is checked in reasonable time", () => {
-  const pts = Array.from({ length: 40 }, (_, i) => [75 * Math.cos(i * 2.4), 75 + 74 * Math.sin(i * 2.4)]), art = Array(40).fill({ shape: "poly", smooth: true, points: pts, color: "#112233" });
+test("a drawing with far too much detail is refused, and the heaviest allowed one is checked in reasonable time", () => {
+  const pts = Array.from({ length: 40 }, (_, i) => [75 * Math.cos(i * 2.4), 75 + 74 * Math.sin(i * 2.4)]), shape = { shape: "poly", smooth: true, points: pts, color: "#112233" }, art = Array(5).fill(shape), wild = Array(40).fill({ ...shape, shape: "line", mirror: true });
+  assert.throws(() => parseRecipe({ movers: [{ name: "hairball", at: [0, 20], move: { do: "bob", by: 10 }, art: wild }] }), /times as much detail[^]*hairball/);
   const r = parseRecipe({ movers: [1, 2, 3, 3].map((layer, i) => ({ name: `m${i}`, layer, at: [i * 10, 20], move: { do: "sway", by: 20, times: 2 }, art })), still: Array.from({ length: 6 }, (_, i) => ({ name: `s${i}`, at: [0, 0], art })) }), t = performance.now();
   assert.equal(check(r).works, false); assert.ok(performance.now() - t < 8000);
 });

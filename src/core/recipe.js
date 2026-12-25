@@ -1,8 +1,10 @@
 // Reads what a chatbot wrote and turns it into a clean scene, or a list of things to fix.
+import { paths } from "./shape.js";
 export class RecipeError extends Error { constructor(problems) { super(problems.join("\n")); this.problems = problems; } }
 export const SHAPES = ["oval", "box", "poly", "line"];
 export const MOVES = ["bob", "jump", "sway", "nod", "spin", "lift", "turn"];
 export const PLACES = ["backdrop", "behind", "front"];
+export const DETAIL = 12000; // corners in all the finished outlines together. A rich machine has about 3000.
 
 function readJson(input) {
   if (input && typeof input === "object") return input;
@@ -75,6 +77,10 @@ export function parseRecipe(input) {
   });
   const names = [...recipe.movers, ...recipe.still].map((f) => f.name.toLowerCase()); if (new Set(names).size < names.length) say("Two things have the same name. Give every figure its own name, so that you can tell the parts apart.");
   if (!recipe.movers.length && !problems.length) say('The recipe needs "movers": 1 to 4 figures that move.');
+  if (!problems.length) {
+    const corners = (f) => paths(f.art).reduce((sum, l) => sum + l.polys.reduce((n, p) => n + p.length, 0), 0), figures = [...recipe.movers, ...recipe.still].map((f) => [f.name, corners(f)]).sort((a, b) => b[1] - a[1]), all = figures.reduce((n, f) => n + f[1], 0);
+    if (all > DETAIL) say(`The drawings have about ${Math.ceil(all / DETAIL)} times as much detail as a page can move, most of it in "${figures[0][0]}". Use fewer shapes and fewer points, above all in "line" shapes with "smooth" and "mirror".`);
+  }
   if (problems.length) throw new RecipeError(problems);
   return recipe;
 }
