@@ -1,0 +1,61 @@
+{"name":"Every Single Time","line":"He knows exactly what he is doing.","wall":"#f0b84f","box":"#2f5d62","tune":"C - E - G - E - D - F - A G F D",
+"movers":[
+  {"name":"paw","at":[-33,45],"layer":2,"move":{"do":"nod","by":36,"start":20,"end":250,"hold":60},
+    "art":[
+      {"shape":"poly","points":[[-9,-8],[-9,8],[6,10],[40,30],[49,33],[54,27],[51,20],[14,-6]],"smooth":true,"color":"#e07a2f"},
+      {"shape":"line","points":[[8,8],[13,-1]],"width":2.4,"smooth":true,"color":"#b9551a"},
+      {"shape":"line","points":[[18,16],[23,6]],"width":2.4,"smooth":true,"color":"#b9551a"},
+      {"shape":"line","points":[[27,20],[32,11]],"width":2.4,"smooth":true,"color":"#b9551a"},
+      {"shape":"oval","at":[48,26],"size":[15,14],"color":"#ffe7c7"},
+      {"shape":"line","points":[[50,30],[54,28]],"width":1.2,"smooth":true,"color":"#2a1a1f"},
+      {"shape":"line","points":[[49,26],[54,24]],"width":1.2,"smooth":true,"color":"#2a1a1f"}
+    ]},
+  {"name":"cup","at":[48,39],"layer":1,"move":{"do":"nod","by":52,"start":110,"end":350,"hold":50},
+    "art":[
+      {"shape":"line","points":[[10,18],[19,18],[19,7],[10,6]],"width":4,"smooth":true,"color":"#d8432f"},
+      {"shape":"poly","points":[[-13,24],[13,24],[9,-5],[-9,-5]],"color":"#d8432f"},
+      {"shape":"oval","at":[0,24],"size":[26,6],"color":"#7a3b22"},
+      {"shape":"box","at":[0,9],"size":[21,5],"color":"#fffaf0"},
+      {"shape":"oval","at":[-4.5,15],"size":[3.4,4.4],"color":"#2a1a1f"},
+      {"shape":"oval","at":[4.5,15],"size":[3.4,4.4],"color":"#2a1a1f"},
+      {"shape":"oval","at":[0,9],"size":[5,4],"color":"#2a1a1f"}
+    ]},
+  {"name":"face","at":[-58,64],"layer":3,"move":{"do":"sway","by":9,"times":1,"start":200},
+    "art":[
+      {"shape":"poly","points":[[-25,30],[-23,51],[-9,42]],"smooth":true,"color":"#e07a2f","mirror":true},
+      {"shape":"poly","points":[[-21,36],[-20,45],[-13,41]],"smooth":true,"color":"#ffb7a0","mirror":true},
+      {"shape":"oval","at":[0,24],"size":[56,44],"color":"#e07a2f"},
+      {"shape":"oval","at":[0,13],"size":[30,18],"color":"#ffe7c7"},
+      {"shape":"line","points":[[0,45],[0,36]],"width":3.4,"smooth":true,"color":"#b9551a"},
+      {"shape":"line","points":[[-8,44],[-7,37]],"width":3.4,"smooth":true,"color":"#b9551a","mirror":true},
+      {"shape":"oval","at":[-12,25],"size":[16,13],"color":"#fffaf0","mirror":true},
+      {"shape":"oval","at":[-9,24],"size":[7,9],"color":"#2a1a1f"},
+      {"shape":"oval","at":[15,24],"size":[7,9],"color":"#2a1a1f"},
+      {"shape":"line","points":[[-21,31],[-4,30]],"width":4,"smooth":true,"color":"#e07a2f","mirror":true},
+      {"shape":"line","points":[[-20,29.5],[-4,28.5]],"width":1.6,"smooth":true,"color":"#b9551a","mirror":true},
+      {"shape":"poly","points":[[-3.5,18],[3.5,18],[0,14]],"smooth":true,"color":"#c8443a"},
+      {"shape":"line","points":[[-7,11],[-3,9.5],[0,13],[3,9.5],[7,11]],"width":1.4,"smooth":true,"color":"#2a1a1f"},
+      {"shape":"line","points":[[-13,13],[-31,16]],"width":0.9,"smooth":true,"color":"#2a1a1f","mirror":true},
+      {"shape":"line","points":[[-13,11],[-31,9]],"width":0.9,"smooth":true,"color":"#2a1a1f","mirror":true},
+      {"shape":"oval","at":[0,0],"size":[16,14],"color":"#e07a2f"}
+    ]}
+],
+"still":[
+  {"name":"cat","at":[-58,0],"where":"behind",
+    "art":[
+      {"shape":"line","points":[[18,5],[-24,4],[-32,14],[-28,26]],"width":9,"smooth":true,"color":"#b9551a"},
+      {"shape":"poly","points":[[-24,2],[-26,28],[-15,60],[0,72],[17,62],[30,48],[37,38],[26,24],[24,2],[0,0.5]],"smooth":true,"color":"#e07a2f"},
+      {"shape":"poly","points":[[-11,3],[-12,30],[0,52],[12,30],[11,3]],"smooth":true,"color":"#ffe7c7"},
+      {"shape":"line","points":[[-23,30],[-14,33]],"width":3,"smooth":true,"color":"#b9551a"},
+      {"shape":"line","points":[[-24,20],[-15,22]],"width":3,"smooth":true,"color":"#b9551a"},
+      {"shape":"oval","at":[-12,4.5],"size":[18,9],"color":"#ffe7c7","mirror":true}
+    ]},
+  {"name":"table","at":[40,0],"where":"behind",
+    "art":[
+      {"shape":"poly","points":[[-25,48],[31,48],[34,34],[-31,34]],"color":"#a5613f"},
+      {"shape":"box","at":[1.5,30],"size":[66,8],"color":"#7a3f2b","round":2},
+      {"shape":"box","at":[-24,13],"size":[6,26],"color":"#5f2f20"},
+      {"shape":"box","at":[27,13],"size":[6,26],"color":"#5f2f20"},
+      {"shape":"box","at":[1,17],"size":[50,4],"color":"#5f2f20"}
+    ]}
+]}

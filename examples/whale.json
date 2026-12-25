@@ -1,0 +1,49 @@
+{"name":"Thar She Blows","line":"The captain has stopped being surprised.","wall":"#8fd0d8","box":"#1f3b6d","tune":"C - G - E - G - D - A - F - A -",
+"movers":[
+  {"name":"spout","at":[-50,40],"layer":1,"move":{"do":"jump","by":26,"start":60,"end":290},
+    "art":[
+      {"shape":"box","at":[0,6],"size":[7,22],"color":"#dff6ff","round":3},
+      {"shape":"line","points":[[0,14],[-3,26],[-13,29],[-18,20]],"width":6,"smooth":true,"color":"#dff6ff"},
+      {"shape":"line","points":[[0,14],[3,26],[13,29],[18,20]],"width":6,"smooth":true,"color":"#dff6ff"},
+      {"shape":"line","points":[[0,12],[0,32]],"width":6,"smooth":true,"color":"#dff6ff"},
+      {"shape":"oval","at":[-19,15],"size":[6,8],"color":"#bfe6f5","mirror":true},
+      {"shape":"line","points":[[0,2],[0,28]],"width":1.6,"smooth":true,"color":"#8cc9e2"}
+    ]},
+  {"name":"whale","at":[-17,14],"layer":2,"move":{"do":"bob","by":11,"times":1,"start":290},
+    "art":[
+      {"shape":"poly","points":[[-43,20],[-40,38],[-20,47],[4,46],[24,34],[36,24],[42,34],[38,46],[48,42],[55,49],[56,36],[48,22],[36,8],[14,0],[-22,0],[-39,6]],"smooth":true,"color":"#2f6fb0"},
+      {"shape":"poly","points":[[-42,16],[-26,18],[0,14],[18,6],[14,1],[-22,1],[-38,7]],"smooth":true,"color":"#dcecf4"},
+      {"shape":"line","points":[[-34,12],[-28,5]],"width":1.2,"smooth":true,"color":"#9fbdd2"},
+      {"shape":"line","points":[[-25,13],[-20,3]],"width":1.2,"smooth":true,"color":"#9fbdd2"},
+      {"shape":"line","points":[[-15,12.5],[-11,2.5]],"width":1.2,"smooth":true,"color":"#9fbdd2"},
+      {"shape":"oval","at":[-24,27],"size":[9,10],"color":"#fffaf0"},
+      {"shape":"oval","at":[-25,26.5],"size":[5,6.5],"color":"#2a1a1f"},
+      {"shape":"line","points":[[-39,20],[-31,18],[-25,20.5]],"width":1.6,"smooth":true,"color":"#2a1a1f"},
+      {"shape":"oval","at":[-17,20.5],"size":[7,4.5],"color":"#e58ea2"},
+      {"shape":"poly","points":[[2,15],[16,12],[14,0],[4,4]],"smooth":true,"color":"#24568c"}
+    ]},
+  {"name":"boat","at":[62,24],"layer":1,"move":{"do":"sway","by":15,"times":2,"start":40},
+    "art":[
+      {"shape":"box","at":[3,30],"size":[3,42],"color":"#6b4226"},
+      {"shape":"poly","points":[[6,50],[6,16],[25,18]],"color":"#fffaf0"},
+      {"shape":"poly","points":[[1,48],[1,18],[-13,20]],"color":"#f7d774"},
+      {"shape":"poly","points":[[-26,10],[28,10],[19,-7],[-18,-7]],"color":"#d8432f"},
+      {"shape":"box","at":[1,8],"size":[52,4],"color":"#fffaf0"},
+      {"shape":"oval","at":[-14,17],"size":[11,12],"color":"#f2c39b"},
+      {"shape":"box","at":[-14,23],"size":[13,4],"color":"#1f3b6d","round":1},
+      {"shape":"box","at":[-14,25.5],"size":[8,4],"color":"#1f3b6d"},
+      {"shape":"oval","at":[-14,13],"size":[9,6],"color":"#fffaf0"},
+      {"shape":"oval","at":[-16.5,18.5],"size":[1.8,2.4],"color":"#2a1a1f"},
+      {"shape":"oval","at":[-11.5,18.5],"size":[1.8,2.4],"color":"#2a1a1f"}
+    ]}
+],
+"still":[
+  {"name":"sea","at":[0,0],"where":"front",
+    "art":[
+      {"shape":"poly","points":[[-84,1],[-84,18],[-76,24],[-68,17],[-56,24],[-46,17],[-34,24],[-24,17],[-12,24],[-2,17],[10,24],[20,17],[32,24],[42,17],[54,24],[64,17],[74,24],[82,18],[83,1],[0,0.5]],"smooth":true,"color":"#2a9d9a"},
+      {"shape":"line","points":[[-82,10],[-72,14],[-62,9]],"width":2,"smooth":true,"color":"#a8e6dc"},
+      {"shape":"line","points":[[-30,9],[-20,13],[-10,8]],"width":2,"smooth":true,"color":"#a8e6dc"},
+      {"shape":"line","points":[[24,10],[34,14],[44,9]],"width":2,"smooth":true,"color":"#a8e6dc"},
+      {"shape":"line","points":[[60,6],[68,10],[78,6]],"width":2,"smooth":true,"color":"#a8e6dc"}
+    ]}
+]}

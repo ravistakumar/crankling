@@ -1,0 +1,94 @@
+# crankling
+
+**Ask any AI for a moving cardboard machine: turn the handle and the scene comes alive.**
+
+![A cardboard box with a handle. On top, a paper cat stretches out its paw and tips over a mug with a worried face. Then the front of the box rolls up and shows the cams, rods and levers that move them](docs/demo.gif)
+
+A box, a skewer, some odd-shaped cardboard wheels, and little figures on top that jump, nod, sway or spin. These machines are called automata. The hard part is the shape of the wheels. Your AI thinks up the scene. crankling designs the works, turns them through a whole turn in small steps to see if anything jams, and prints the parts in real size.
+
+A cat who tips over your mug, every single time. A judge who sleeps through the talent show and gives a 10. Santa, one mince pie too many.
+
+## Make one
+
+1. Open [`crankling.html`](crankling.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+2. Say what should happen and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+3. Paste the answer back. Turn the handle, both ways, as fast or slow as you like. Press **Open the box** to see how it works.
+4. Print the parts and build it.
+
+crankling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+
+![The crankling page: the cat machine with its front open, and three steps to make your own](docs/page.png)
+
+## Build it
+
+You need corrugated card from a parcel box, thin card, bamboo skewers of 3 mm, narrow paper straws, toothpicks, thread, a few coins, glue, and a weekend, because glue has to dry. Each machine prints its own exact list.
+
+- **An adult does the craft knife, the holes and the sharp tips.** Snip the tips off the skewers and toothpicks first.
+- Print at 100%, not "fit to page". A line on the first page should be 5 cm long. A4 and Letter both work.
+- The sheets hold every cam, lever and figure in real size, templates for the sides and the lid, a ruler that shows where each cam goes along the shaft, and the steps with drawings.
+
+**Nobody has built one of these yet.** They only work inside a computer so far. Expect to trim, sand and wiggle. If you build one, a photo would make our day.
+
+## Let your AI agent do all of it
+
+You need [Node.js](https://nodejs.org) 20 or newer and a copy of this repository. There is nothing else to install.
+
+**Apps that support MCP** (Claude Desktop, Cursor and many others): add this to the app's MCP settings, with your own path.
+
+```json
+{
+  "mcpServers": {
+    "crankling": { "command": "node", "args": ["/path/to/crankling/bin/crankling.mjs", "mcp"] }
+  }
+}
+```
+
+Then say "make a cardboard machine of our dog stealing a sausage". The AI gets a picture of the open box at four moments of one turn, so it can look at its own machine and improve it. The page lands in a `crankling` folder in your home folder.
+
+**Coding agents** (Claude Code, Codex and others that read skills): point the agent at [`skills/crankling/SKILL.md`](skills/crankling/SKILL.md).
+
+**Scripts:**
+
+```bash
+node bin/crankling.mjs make examples/cat.json --picture
+```
+
+It writes the page and a preview picture, and exits with 0 when the machine works and 1 when the recipe needs changes. Then it names the figure, the handle angle and what to change. `--json` prints the same as data.
+
+## What a recipe looks like
+
+The AI draws figures from simple shapes and says what each one does in one turn of the handle. This is a complete machine:
+
+```json
+{
+  "name": "A very small ghost",
+  "line": "Boo, if that is convenient.",
+  "wall": "#8e7cc3",
+  "box": "#3b2a4f",
+  "movers": [
+    { "name": "ghost", "at": [0, 12], "move": { "do": "jump", "by": 24, "start": 20, "end": 250 },
+      "art": [
+        { "shape": "box", "at": [0, 20], "size": [32, 44], "round": 16, "color": "#fffaf0" },
+        { "shape": "oval", "at": [-6, 28], "size": [5, 7], "color": "#2a1a1f", "mirror": true }
+      ] }
+  ],
+  "still": [
+    { "name": "wall", "at": [0, 0], "where": "front",
+      "art": [{ "shape": "box", "at": [0, 15], "size": [70, 30], "color": "#7a5230" }] }
+  ]
+}
+```
+
+Figures can bob, jump, sway, nod or spin, or follow your own list of heights or angles. The full format is in the [guide the AI reads](skills/crankling/SKILL.md), and there are eight machines to start from in [`examples`](examples).
+
+## Good to know
+
+- **How does it work?** A figure that goes up and down stands on a rod, and the rod stands on a flat plate that rests on a cam. A figure that tips has a lever with a slot, and the rod pushes that. A figure that spins stands on a disc that lies on a wheel.
+- **What does it check?** It turns the outline of every cam, half a degree at a time, and lays the plate on it. Then it compares what the figures do with what was asked, and looks for cams that are too big or too sharp, rods pushed so far to the side that they stick, figures that can't fall fast enough at one turn a second, and parts that hit each other, in the box or above it. The lever limit of 30 degrees is the [usual rule for followers that slide](https://ocw.uc3m.es/pluginfile.php/2605/mod_page/content/13/unit8_cams_design2.pdf).
+- **What does it not check?** Wobble of a skewer in its straw, wheels that slip under a disc, glue, soft card and crooked cutting. Weights are estimates. So is the rubbing: we use 0.45, inside the [0.25 to 0.5 listed for dry wood on wood](https://www.engineeringtoolbox.com/friction-coefficients-d_778.html).
+- **Why can't a figure jump suddenly?** A plate can't drop off a cliff and climb it again if you turn the other way. For a jump of 24 mm, a cam that fits the box needs about 200 of the 360 degrees.
+- **Other ways to make automata:** the Exploratorium's [Cardboard Automata guide](https://annex.exploratorium.edu/pie/downloads/Cardboard_Automata.pdf) shows how to do it by hand, with no computer at all. It is lovely, and a good first machine.
+
+## Licence
+
+[MIT](LICENSE). The machines you make are yours.

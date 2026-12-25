@@ -1,0 +1,54 @@
+{"name":"The Talent Show","line":"Forty-one acts. This is act two.","wall":"#6f4a8e","box":"#d9a02b","tune":"G - G A G - c - B - - - G - E -",
+"movers":[
+  {"name":"sleepy head","at":[30,50],"layer":2,"move":{"do":"turn","steps":[[0,0],[150,30],[260,-5],[320,0]]},
+    "art":[
+      {"shape":"box","at":[0,0],"size":[12,16],"color":"#e8b48c","round":3},
+      {"shape":"oval","at":[-20,20],"size":[8,11],"color":"#e8b48c","mirror":true},
+      {"shape":"oval","at":[0,21],"size":[40,42],"color":"#e8b48c"},
+      {"shape":"poly","points":[[-21,24],[-22,40],[-8,48],[10,47],[22,38],[21,24],[14,34],[-14,34]],"smooth":true,"color":"#d9d9dd"},
+      {"shape":"line","points":[[-13,22],[-9,19.5],[-5,22]],"width":1.8,"smooth":true,"color":"#2a1a1f"},
+      {"shape":"line","points":[[5,22],[9,19.5],[13,22]],"width":1.8,"smooth":true,"color":"#2a1a1f"},
+      {"shape":"line","points":[[-15,29],[-5,27.5]],"width":2.8,"smooth":true,"color":"#b9b9c0","mirror":true},
+      {"shape":"oval","at":[0,17],"size":[8,8],"color":"#dd9a72"},
+      {"shape":"poly","points":[[-12,11],[0,14],[12,11],[8,7],[0,10],[-8,7]],"smooth":true,"color":"#d9d9dd"},
+      {"shape":"oval","at":[2,4.5],"size":[6,5],"color":"#2a1a1f"}
+    ]},
+  {"name":"score card","at":[78,30],"layer":1,"move":{"do":"jump","by":26,"start":170,"end":395},
+    "art":[
+      {"shape":"box","at":[0,6],"size":[5,32],"color":"#b9824e"},
+      {"shape":"oval","at":[0,34],"size":[30,30],"color":"#fffaf0"},
+      {"shape":"line","points":[[-7,39],[-7,29]],"width":3.2,"smooth":true,"color":"#c8322b"},
+      {"shape":"oval","at":[4.5,34],"size":[11,13],"color":"#c8322b"},
+      {"shape":"oval","at":[4.5,34],"size":[4.5,6.5],"color":"#fffaf0"}
+    ]},
+  {"name":"singer","at":[-50,8],"layer":1,"move":{"do":"spin","turns":1},
+    "art":[
+      {"shape":"poly","points":[[-19,0],[-11,24],[-8,44],[8,44],[11,24],[19,0],[0,-1]],"smooth":true,"color":"#e23f6b"},
+      {"shape":"line","points":[[-14,8],[0,11],[14,8]],"width":2,"smooth":true,"color":"#ffd45c"},
+      {"shape":"line","points":[[-10,24],[0,27],[10,24]],"width":2,"smooth":true,"color":"#ffd45c"},
+      {"shape":"line","points":[[-7,40],[-18,50],[-14,62]],"width":5.5,"smooth":true,"color":"#c98a5e"},
+      {"shape":"line","points":[[7,40],[19,46],[12,56]],"width":5.5,"smooth":true,"color":"#c98a5e"},
+      {"shape":"oval","at":[0,58],"size":[22,24],"color":"#c98a5e"},
+      {"shape":"poly","points":[[-13,54],[-15,68],[-6,78],[8,77],[15,68],[13,54],[9,66],[-9,66]],"smooth":true,"color":"#4a2417"},
+      {"shape":"oval","at":[-4.5,60],"size":[2.6,3.4],"color":"#2a1a1f","mirror":true},
+      {"shape":"oval","at":[0,53],"size":[8,7.5],"color":"#8c1f33"},
+      {"shape":"oval","at":[0,51.5],"size":[5,3],"color":"#f07c8c"}
+    ]}
+],
+"still":[
+  {"name":"judge","at":[30,0],"where":"behind",
+    "art":[
+      {"shape":"poly","points":[[-24,1],[-25,34],[-14,48],[0,57],[14,48],[25,34],[24,1],[0,0.5]],"smooth":true,"color":"#39405e"},
+      {"shape":"poly","points":[[-7,48],[7,48],[0,22]],"color":"#fffaf0"},
+      {"shape":"poly","points":[[-3,46],[3,46],[4,28],[0,22],[-4,28]],"color":"#c8322b"},
+      {"shape":"box","at":[0,46],"size":[11,10],"color":"#e8b48c"}
+    ]},
+  {"name":"desk","at":[44,0],"where":"front",
+    "art":[
+      {"shape":"box","at":[0,14],"size":[78,28],"color":"#8c2f39","round":2},
+      {"shape":"box","at":[0,27],"size":[84,5],"color":"#5f1d27","round":2},
+      {"shape":"oval","at":[-22,14],"size":[9,9],"color":"#ffd45c"},
+      {"shape":"oval","at":[0,14],"size":[9,9],"color":"#ffd45c"},
+      {"shape":"oval","at":[22,14],"size":[9,9],"color":"#ffd45c"}
+    ]}
+]}

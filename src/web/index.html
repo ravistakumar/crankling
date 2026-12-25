@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>crankling: moving cardboard machines</title>
+<meta name="description" content="Ask any AI for a moving cardboard machine: turn the handle and the scene comes alive. Print it, free.">
+<meta property="og:title" content="Turn the handle">
+<meta property="og:description" content="A cardboard box, a skewer and a cat who does it every single time. Print one, or ask your AI for your own.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 11h20v18H3z' fill='%23c99a5f'/%3E%3Cpath d='m3 11 5-5h20l-5 5z' fill='%23e5c08d'/%3E%3Cpath d='m23 11 5-5v18l-5 5z' fill='%23926b3c'/%3E%3Cpath d='M12 20 19 13h9' stroke='%23c23b22' stroke-width='3.500' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="bench">
+  <canvas id="stage" role="img" aria-label="A cardboard machine"></canvas>
+  <div id="grip" role="slider" tabindex="0" aria-label="The handle. Use the left and right arrow keys to turn it" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
+  <p id="hint"><span>Turn me</span></p>
+  <p id="brand"><b>crankling</b> Ask any AI for a moving cardboard machine. Then print it and build it.</p>
+  <h2 id="title"></h2>
+  <div id="controls"><button id="open" class="go">Open the box</button><button id="auto" aria-label="Turn by itself"></button><button id="sound" aria-label="Turn the sound off"></button></div>
+  <nav id="shelf" aria-label="Example machines"></nav>
+</main>
+<aside id="label">
+  <header>
+    <h1>crankling</h1>
+    <p>Ask any AI for a moving cardboard machine. Turn the handle here, then print it and build it for real.</p>
+  </header>
+  <section>
+    <h2><b>1</b> What should happen?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this machine">
+      <label><input type="radio" name="mode" value="new" checked><span>A new machine</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="go">Copy it for my AI</button>
+    <p class="small">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2><b>2</b> Bring back the answer</h2>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <p></p>
+      <button id="fix" class="go">Copy a fix request</button>
+      <details><summary>What went wrong</summary><ul></ul></details>
+    </div>
+  </section>
+  <section>
+    <h2><b>3</b> Build it for real</h2>
+    <p class="small" id="facts" aria-live="polite"></p>
+    <button id="print" class="go">Print the parts</button>
+    <button id="share">Copy the link</button>
+    <p class="small">Plan a weekend, because glue has to dry. An adult does the craft knife and the sharp tips. Nobody has built one yet, so be the first.</p>
+    <details><summary>What do I need?</summary><ul id="needs"></ul></details>
+    <details><summary>What did you check?</summary><ul id="checks"></ul></details>
+  </section>
+</aside>
+<div id="paper"></div>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>
