@@ -129,5 +129,5 @@ export function sheets(report) {
   packed([...figures(m), ...p.thin], "THIN: glue this sheet onto thin card");
   const c = curtain(m); page("PAPER: a curtain for the front. Tape only its top edge", svg(c.w, c.h, c.g));
   const tag = m.recipe.name.length > 26 ? `${m.recipe.name.slice(0, 25)}…` : m.recipe.name;
-  return out.map((t, i) => t.replace(">", `><span class="no">${esc(tag)}, page ${i + 1} of ${out.length}</span>`));
+  return out.map((t, i) => t.replace(">", () => `><span class="no">${esc(tag)}, page ${i + 1} of ${out.length}</span>`));
 }

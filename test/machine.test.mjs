@@ -89,6 +89,12 @@ test("printed parts have their true size and stay inside A4 and Letter", () => {
   }
 });
 test("text in a recipe never becomes HTML", () => { const r = check(parseRecipe({ ...one({ do: "bob" }), name: "<img src=x>", line: '"><script>' })); r.machine.works[0].name = "<b>x"; assert.doesNotMatch(sheets(r).join(""), /<img|<script|<b>x/); });
+test("dollar signs in a name stay dollar signs on the sheet", () => {
+  for (const [name, seen] of [["Pay $` now", "Pay $` now"], ["Pay $' now", "Pay $' now"], ["Pay $& now", "Pay $&amp; now"], ["Pay $$ now", "Pay $$ now"]]) {
+    const pages = sheets(check(parseRecipe({ ...one({ do: "bob" }), name }))); assert.ok(pages.length > 1);
+    pages.forEach((p, i) => assert.ok(p.includes(`><span class="no">${seen}, page ${i + 1} of ${pages.length}</span>`), `${name}: ${p.slice(0, 160)}`));
+  }
+});
 test("a lever's rod ends just under its toothpick and never sinks into its straw", () => {
   for (const [f, r] of examples) r.machine.works.forEach((w, i) => { if (w.kind !== "turn") return; near(w.rodLong + 1, w.pinUp, 1e-9); assert.ok(r.machine.shaft + Math.min(...r.sim[i].lift) + w.rodLong - 7 > w.straw.top, `${f} ${w.name}`); });
   const low = check(parseRecipe(one({ do: "sway", by: 28, times: 1, start: 0 }, { at: [0, 20], art: [{ shape: "oval", at: [0, 0], size: [24, 24], color: "#000000" }] }))); assert.match(low.problems.join("\n"), /comes down into its straw.*Raise its "at" by \d+ mm/);
