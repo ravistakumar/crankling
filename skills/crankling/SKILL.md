@@ -28,7 +28,7 @@ THE SPACE
 THE RECIPE is one JSON object:
 - "name": up to 32 characters, printed large on the box. "line": one short, dry, funny caption, up to 110 characters.
 - "wall": background color, "box": color of the box front, dark enough for white letters. Both like "#e09f3e".
-- "tune": 16 notes that play as the handle turns, one turn long: C D E F G A B, lower case for the next octave, and - for a rest, separated by spaces.
+- "tune": 16 notes that play as the handle turns, one turn long: C D E F G A B, lower case for the next octave, and - for a rest, separated by spaces. 32 notes last two turns.
 - "movers": 1 to 4 figures that move. "still": up to 6 things that don't.
 
 EACH MOVER: { "name", "at": [x, y], "layer", "move", "art" }

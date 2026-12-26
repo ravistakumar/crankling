@@ -25,9 +25,9 @@ body { font: 16px/1.42 "Avenir Next", "Nunito Sans", "Segoe UI", system-ui, sans
 button { font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; background: var(--paper); border: 2px solid var(--ink); border-radius: 0; padding: 9px 14px; min-height: 46px; }
 button:hover { background: #fff; box-shadow: 0 3px 0 var(--ink); transform: translateY(-2px); } button:active { box-shadow: none; transform: none; }
 .go { font: 900 21px/1 var(--big); text-transform: uppercase; letter-spacing: .02em; background: var(--red); color: #fff; } .go:hover { background: #d4482d; }
-#controls .go { font-size: 24px; min-height: 54px; width: 200px; } #auto, #sound { width: 54px; padding: 12px; } #controls svg { display: block; width: 100%; }
+#controls button { min-height: 54px; } #controls .go { font-size: 26px; min-width: 216px; } #little { position: absolute; z-index: 1; left: 18px; top: 18px; display: flex; gap: 8px; } #little button { width: 50px; height: 50px; padding: 10px; } #little svg { display: block; width: 100%; }
 :focus-visible { outline: 3px solid #1c6fd1; outline-offset: 3px; }
-#shelf { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; gap: 6px; justify-content: center; } #shelf button { width: 66px; height: 66px; padding: 0; border: 0; background: none; } #shelf canvas { width: 100%; height: 100%; display: block; } #shelf button:hover { box-shadow: none; } #shelf button[aria-current=true] { background: var(--paper); border: 2px solid var(--ink); }
+#shelf { position: absolute; left: 0; right: 0; bottom: 12px; padding: 6px 14px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #a87b45 transparent; } #shelf::before, #shelf::after { content: ""; margin: auto; } #shelf button { flex: none; width: 66px; height: 66px; padding: 0; border: 0; background: none; } #shelf canvas { width: 100%; height: 100%; display: block; } #shelf button:hover { box-shadow: none; } #shelf .own { border-bottom: 4px solid var(--red); } #shelf button[aria-current=true] { background: var(--paper); border: 2px solid var(--ink); }
 /* The parcel label */
 #label { position: absolute; right: 18px; top: 18px; width: 384px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 5px 6px 0 #0000002e; margin-bottom: 18px; }
 #label > * { padding: 15px 18px 16px; border-bottom: 2px solid var(--ink); } #label > :last-child { border: 0; }
@@ -35,15 +35,26 @@ header { background: repeating-linear-gradient(-45deg, var(--red) 0 14px, var(--
 h1 { font: 900 54px/.8 var(--big); text-transform: uppercase; letter-spacing: -.01em; color: var(--red); } header p { margin-top: 12px; font-size: 17px; line-height: 1.3; font-weight: 600; }
 section h2 { font: 900 22px/1 var(--big); text-transform: uppercase; margin-bottom: 10px; } section h2 b { display: inline-block; min-width: 25px; text-align: center; margin-right: 5px; padding: 2px 5px 1px; background: var(--ink); color: var(--paper); } h3 { font-size: 15px; }
 textarea { font: inherit; color: var(--ink); width: 100%; border: 2px solid var(--ink); border-radius: 0; padding: 8px 10px; background: #fff; resize: vertical; display: block; } textarea::placeholder { color: #75675a; } #answer { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
-#copy, #print, #share { width: 100%; margin-top: 8px; } .small { font-size: 14px; margin-top: 8px; } #facts { margin: 0; } a { color: #a32c16; font-weight: 700; }
-.switch { display: flex; gap: 18px; margin-bottom: 9px; font-size: 15px; font-weight: 700; } .switch label { cursor: pointer; display: flex; align-items: center; gap: 6px; } .switch input { accent-color: var(--red); width: 17px; height: 17px; margin: 0; }
-#trouble { margin-top: 10px; border: 2px dashed var(--red); padding: 11px 13px; font-size: 14px; } #trouble ul { padding-left: 17px; margin: 7px 0 10px; overflow-wrap: anywhere; } #trouble li + li { margin-top: 6px; } #trouble h3 { font-size: 17px; } #trouble p { margin: 4px 0 9px; } #trouble summary { margin-top: 10px; } #needs { font-size: 14px; padding-left: 17px; margin: 8px 0; }
-details { margin-top: 10px; font-size: 14px; } summary { font-weight: 700; cursor: pointer; } details ul { padding-left: 17px; margin-top: 6px; }
+#print, #share { width: 100%; margin-top: 8px; } #paste { width: 100%; margin-bottom: 8px; } .chats { display: flex; gap: 6px; margin-top: 8px; } .chats a { flex: 1; display: grid; place-items: center; min-height: 50px; border: 2px solid var(--ink); background: var(--red); color: #fff; font: 900 20px/1 var(--big); text-transform: uppercase; text-decoration: none; } .chats a:hover { background: #d4482d; box-shadow: 0 3px 0 var(--ink); transform: translateY(-2px); } .plain, .plain:hover { border: 0; background: none; box-shadow: none; transform: none; padding: 6px 0; min-height: 44px; font-size: 14.500px; text-decoration: underline; text-underline-offset: 3px; } .small { font-size: 14px; margin-top: 8px; } #facts { margin: 0; } a { color: #a32c16; font-weight: 700; }
+.switch { display: flex; gap: 18px; margin: -6px 0 2px; font-size: 15px; font-weight: 700; } .switch label { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; } .switch input { accent-color: var(--red); width: 17px; height: 17px; margin: 0; }
+#trouble { margin-top: 10px; border: 2px dashed var(--red); padding: 11px 13px; font-size: 14px; } #trouble ul { padding-left: 17px; margin: 7px 0 10px; overflow-wrap: anywhere; } #trouble li + li { margin-top: 6px; } #trouble h3 { font-size: 17px; } #trouble p { margin: 4px 0 9px; } #needs { font-size: 14px; padding-left: 17px; margin: 8px 0; }
+details { font-size: 14px; } summary { font-weight: 700; cursor: pointer; padding: 12px 0; } details ul { padding-left: 17px; margin-top: 0; }
 #toast { position: fixed; left: calc(50% - 206px); bottom: 172px; opacity: 0; pointer-events: none; transform: translate(-50%, 14px); background: var(--ink); color: var(--paper); padding: 11px 18px; font-weight: 700; transition: transform .25s, opacity .25s; max-width: calc(100vw - 32px); z-index: 5; } #toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* Your own in a few taps */
+#maker { position: absolute; right: 18px; top: 18px; width: 384px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 5px 6px 0 #0000002e; padding: 18px; display: grid; gap: 16px; z-index: 3; } #maker h2 { font: 900 32px/1 var(--big); text-transform: uppercase; }
+#who, #does { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } #who button { padding: 4px; background: #f3e6cf; } #who canvas { display: block; width: 100%; max-width: 92px; margin: auto; } #does button { padding: 6px 2px; min-height: 48px; }
+#maker [aria-pressed=true] { background: var(--ink); color: var(--paper); } #who button[aria-pressed=true] { background: var(--wall); outline: 3px solid var(--ink); outline-offset: 0; } #color { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; } #color button { background: var(--dot); min-height: 48px; padding: 0; } #color button[aria-pressed=true] { background: var(--dot); box-shadow: inset 0 0 0 4px var(--paper); outline: 3px solid var(--ink); outline-offset: 0; }
+#writing, #end { display: flex; gap: 8px; } #words { flex: 1; min-width: 0; font: 700 17px/1.2 "Avenir Next", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 0; padding: 8px 10px; min-height: 48px; } #writing button { flex: none; width: 48px; padding: 10px; } #writing svg { display: block; width: 100%; } #verdict { font-size: 15px; line-height: 1.3; font-weight: 600; min-height: 2.6em; } #end button { flex: 1; min-height: 52px; } #end .go { font-size: 25px; } #maker button:focus-visible { outline: 3px solid #1c6fd1; outline-offset: 2px; }
+/* Back from the chat */
+#back { position: fixed; z-index: 4; left: calc(50% - 206px); top: 18px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 412px - 290px); display: flex; align-items: center; gap: 10px; background: var(--paper); border: 3px solid var(--ink); box-shadow: 5px 6px 0 #0000002e; padding: 8px 8px 8px 16px; } #back p { line-height: 1.25; font-size: 15px; } #back button { flex: none; min-height: 48px; } #back #later { width: 44px; padding: 0; border: 0; background: none; box-shadow: none; } .making #back, .making #make { display: none; } .away #title { opacity: 0; }
 #paper { display: none; }
 @media (max-width: 900px) {
   html, body { height: auto; } #bench { position: relative; inset: auto; min-height: 500px; overflow: hidden; } #bench::before { position: absolute; }
-  #bench { height: min(88svh, 156vw + 20px); } #brand { display: block; position: absolute; left: 14px; right: 14px; top: 12px; font-size: 14.500px; line-height: 1.2; font-weight: 600; pointer-events: none; } #brand b { display: block; font: 900 31px/.95 var(--big); text-transform: uppercase; } .night #brand { color: var(--paper); } #title { display: none; } #toast { left: 50%; bottom: 24px; width: max-content; } header { padding: 0 !important; height: 11px; overflow: hidden; } header p { display: none; } h1 { margin-top: 20px; } #controls { bottom: 82px; } #shelf { bottom: 14px; gap: 1px; } #shelf button { width: 46px; height: 54px; flex: none; }
+  #bench { height: min(88svh, 156vw + 20px); } #brand { display: block; position: absolute; left: 14px; right: 14px; top: 12px; font-size: 14.500px; line-height: 1.2; font-weight: 600; pointer-events: none; } #brand b { display: block; font: 900 31px/.95 var(--big); text-transform: uppercase; } .night #brand { color: var(--paper); } #title { display: none; } #toast { left: 50%; bottom: 24px; width: max-content; } header { padding: 0 !important; height: 11px; overflow: hidden; } header p { display: none; } h1 { margin-top: 20px; } #brand { right: 128px; } #little { left: auto; right: 10px; top: 10px; gap: 6px; }
+  #controls { bottom: 84px; left: 10px; right: 10px; gap: 8px; } #controls button { flex: 1; padding: 8px 6px; white-space: nowrap; } #controls .go { min-width: 0; flex: 1.75; font-size: 25px; } #shelf { bottom: 6px; gap: 2px; padding: 6px 10px; scrollbar-width: none; } #shelf button { width: 54px; height: 58px; }
+  .making #bench { position: fixed; inset: 0 0 auto; min-height: 0; height: calc(100dvh - var(--sheet, 400px)); } .making #controls, .making #shelf, .making #brand, .making #hint { display: none; }
+  #maker { position: fixed; inset: auto 0 0; width: auto; max-height: 64dvh; overflow-y: auto; border-width: 3px 0 0; box-shadow: none; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); gap: 9px; } #maker h2 { display: none; } #who { grid-template-columns: repeat(6, 1fr); gap: 6px; } #who button { padding: 1px; min-height: 54px; } #does { gap: 6px; } #does button, #color button, #words { min-height: 44px; } #color { gap: 6px; } #verdict { font-size: 14px; min-height: 0; } #end button { min-height: 50px; }
+  #back { left: 10px; right: 10px; top: auto; bottom: 10px; transform: none; width: auto; max-width: none; } #back p { flex: 1; } .away #toast { bottom: 100px; }
   #label { position: relative; right: auto; top: auto; width: auto; margin: 0 10px 24px; } textarea, #answer { font-size: 16px; } #hint { font-size: 18px; } body { background: var(--card); }
   #bench { background: var(--wall); transition: background .5s; } #label { margin-top: 14px; }
 }
@@ -64,15 +75,16 @@ details { margin-top: 10px; font-size: 14px; } summary { font-weight: 700; curso
   <canvas id="stage" role="img" aria-label="A cardboard machine"></canvas>
   <div id="grip" role="slider" tabindex="0" aria-label="The handle. Use the left and right arrow keys to turn it" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
   <p id="hint"><span>Turn me</span></p>
-  <p id="brand"><b>crankling</b> Ask any AI for a moving cardboard machine. Then print it and build it.</p>
+  <p id="brand"><b>crankling</b> A cardboard machine that moves. Make one, print it, build it.</p>
   <h2 id="title"></h2>
-  <div id="controls"><button id="open" class="go">Open the box</button><button id="auto" aria-label="Turn by itself"></button><button id="sound" aria-label="Turn the sound off"></button></div>
-  <nav id="shelf" aria-label="Example machines"></nav>
+  <div id="little"><button id="auto" aria-label="Turn by itself"></button><button id="sound" aria-label="Turn the sound off"></button></div>
+  <div id="controls"><button id="make" class="go">Make your own</button><button id="open">Open the box</button></div>
+  <nav id="shelf" aria-label="Your machines and examples"></nav>
 </main>
 <aside id="label">
   <header>
     <h1>crankling</h1>
-    <p>Ask any AI for a moving cardboard machine. Turn the handle here, then print it and build it for real.</p>
+    <p>Make a moving cardboard machine, or ask any AI for one. Turn the handle here, then print it and build it.</p>
   </header>
   <section>
     <h2><b>1</b> What should happen?</h2>
@@ -81,12 +93,14 @@ details { margin-top: 10px; font-size: 14px; } summary { font-weight: 700; curso
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
     </div>
     <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
-    <button id="copy" class="go">Copy it for my AI</button>
-    <p class="small">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+    <p class="small">Ask your AI. This copies your request and opens the chat, ready to paste.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="plain">Use another AI: just copy it</button>
   </section>
   <section>
     <h2><b>2</b> Bring back the answer</h2>
-    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <button id="paste" class="go" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden>
       <h3></h3>
       <p></p>
@@ -98,13 +112,24 @@ details { margin-top: 10px; font-size: 14px; } summary { font-weight: 700; curso
     <h2><b>3</b> Build it for real</h2>
     <p class="small" id="facts" aria-live="polite"></p>
     <button id="print" class="go">Print the parts</button>
-    <button id="share">Copy the link</button>
+    <button id="share">Share it</button>
     <p class="small">Plan a weekend, because glue has to dry. An adult does the craft knife and the sharp tips. Nobody has built one yet, so be the first.</p>
     <details><summary>What do I need?</summary><ul id="needs"></ul></details>
     <details><summary>What did you check?</summary><ul id="checks"></ul></details>
+    <button id="forget" class="plain" hidden>Forget my machines on this device</button>
   </section>
 </aside>
+<div id="maker" role="dialog" aria-label="Make your own" hidden>
+  <h2>Who is on the box?</h2>
+  <div id="who" role="group" aria-label="Who stands on the box"></div>
+  <div id="does" role="group" aria-label="What they do"></div>
+  <div id="color" role="group" aria-label="Colour"></div>
+  <div id="writing"><input id="words" maxlength="32" autocomplete="off" aria-label="The words on the box"><button id="other" aria-label="Other words" title="Other words"></button></div>
+  <p id="verdict" role="status"></p>
+  <div id="end"><button id="surprise">Surprise me</button><button id="done" class="go">That's it!</button></div>
+</div>
 <div id="paper"></div>
+<div id="back" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste class="go">Paste it</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="toast" role="status"></div>
 <script type="module">// src/core/shape.js
 const m2 = await (async () => {
@@ -663,17 +688,19 @@ function look(report, turn, { open = 0, inside = open, tilt = open } = {}) {
     for (const l of all) out.push({ p: l.p, f: l.c, a: 1 });
   };
   const foot = (x, y, w) => fill(quad([x - w, y, 0], [x + w, y, 0], [x + w, y + 7, 0], [x - w, y + 7, 0]), PAPER);
-  const stills = (where) => { for (const f of m.still) if (f.where === where) { fill([flat(f.x + (f.map.box[0] + f.map.box[2]) / 2 + 2, f.y + 3, 0, Math.min(60, (f.map.box[2] - f.map.box[0]) / 2))], "#000000", 0.08); cutout(f.art, f.x, f.y, f.z); } };
-  stills("backdrop"); stills("behind");
+  let figures = 0; const tag = (make) => { const from = out.length, pop = figures++; make(); for (let i = from; i < out.length; i++) out[i].pop = pop; }; // so that the page can pop them up one by one
+  const stills = (where) => { for (const f of m.still) if (f.where === where) tag(() => { fill([flat(f.x + (f.map.box[0] + f.map.box[2]) / 2 + 2, f.y + 3, 0, Math.min(60, (f.map.box[2] - f.map.box[0]) / 2))], "#000000", 0.08); cutout(f.art, f.x, f.y, f.z); }); };
+  stills("backdrop"); stills("behind"); const rods = out.length;
   for (const [i, w] of m.works.entries()) {
     const z = m.shaft + at(report.sim[i].lift, turn); fill([flat(w.rod, 0, 0.1, STRAW + 1.4)], shade(KRAFT, 0.55));
     if (w.kind === "turn" && !w.held) { block(w.x - 6, w.x + 6, 0, CARD, 0, w.z + 6, shade(KRAFT, 1.1)); foot(w.x, 1, 6); }
     straw(w.rod, 0, w.straw.top); rod(w.rod, w.straw.top, z + w.rodLong);
   }
   for (const [i, w] of m.works.entries()) if (w.kind === "turn") { const g = angleAt(w, report.sim[i], turn) - w.mid, a = g * RAD, f = (u, v) => { const p = w.side * u; return P(w.x + p * Math.cos(a) + v * Math.sin(a), -2, w.z + v * Math.cos(a) - p * Math.sin(a)); }, r = w.arm.wide / 2, t = strokes([[w.arm.from + r, 0], [w.arm.to - r, 0]], w.arm.wide)[0]; fill([t.map((q) => f(...q))], shade(KRAFT, 0.9)); line(t.map((q) => f(...q)), dark, 0.5, 1, true); line([f(w.arm.slot[0], 0), f(w.arm.slot[1], 0)], INK, 2.6); const pz = m.shaft + at(report.sim[i].lift, turn) + w.pinUp; fill([Array.from({ length: 10 }, (_, k) => { const q = P(w.rod, -3, pz); return [q[0] + 1.6 * PIN * Math.cos(k * 0.63), q[1] + 1.6 * PIN * Math.sin(k * 0.63)]; })], "#f1d9a8"); }
-  for (const layer of [1, 2, 3]) for (const [i, w] of m.works.entries()) if (w.layer === layer) { const q = report.sim[i], turnBy = w.kind === "turn" ? angleAt(w, q, turn) : 0; cutout(w.art, w.x, w.y, w.kind === "lift" ? w.z + at(q.lift, turn) - w.cam.base : w.z, turnBy, w.kind === "spin" ? angleAt(w, q, turn) : null); }
+  for (let i = rods; i < out.length; i++) out[i].pop = figures;
+  for (const layer of [1, 2, 3]) for (const [i, w] of m.works.entries()) if (w.layer === layer) tag(() => { const q = report.sim[i], turnBy = w.kind === "turn" ? angleAt(w, q, turn) : 0; cutout(w.art, w.x, w.y, w.kind === "lift" ? w.z + at(q.lift, turn) - w.cam.base : w.z, turnBy, w.kind === "spin" ? angleAt(w, q, turn) : null); });
   stills("front");
-  return { ops: out, P, crank: { X: X + CARD, z: m.shaft, tip: [(end[0] + out2[0]) / 2, (end[1] + out2[1]) / 2], center: P(X + CARD, 0, m.shaft), kx, ky }, get bounds() { return frame(report, kx, ky); } };
+  return { ops: out, figures, P, crank: { X: X + CARD, z: m.shaft, tip: [(end[0] + out2[0]) / 2, (end[1] + out2[1]) / 2], center: P(X + CARD, 0, m.shaft), kx, ky }, get bounds() { return frame(report, kx, ky); } };
 }
 // The space the whole machine needs in this view, at every angle of the handle.
 function frame(report, kx, ky) {
@@ -685,8 +712,115 @@ function frame(report, kx, ky) {
 
 return { shade, KRAFT, PAPER, INK, at, angleAt, look };
 })();
-// src/core/prompt.js
+// src/core/tune.js
 const m8 = await (async () => {
+// The tune as the teeth of a music box: 16 to a turn of the handle, and 32 notes last two turns.
+const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const TEETH = 16;
+function notes(tune) {
+  const all = tune.split(/\s+/).filter((c) => /^([A-Ga-g]|-)$/.test(c)), long = all.length >= 2 * TEETH ? 2 * TEETH : TEETH, l = all.slice(0, long); while (l.length < long) l.push("-");
+  return l.map((c) => (c === "-" ? null : 523.25 * 2 ** ((STEP[c.toUpperCase()] + (c === c.toLowerCase() ? 12 : 0)) / 12)));
+}
+// Which teeth the handle passed on its way, in that order. Turning back plays it backwards.
+function passed(from, to, most = 4) {
+  const a = Math.floor((from * TEETH) / 360), b = Math.floor((to * TEETH) / 360), out = [];
+  if (b > a) for (let k = Math.max(a + 1, b - most + 1); k <= b; k++) out.push(k); else for (let k = Math.min(a, b + most); k > b; k--) out.push(k);
+  return out;
+}
+// What a tooth plays: its note, and a soft one an octave lower on every fourth.
+const tooth = (tune, k) => { const n = tune.length, i = ((k % n) + n) % n, high = tune[i]; return { high, low: i % 4 === 0 && high ? high / 2 : null }; };
+
+return { TEETH, notes, passed, tooth };
+})();
+// src/core/cast.js
+const m9 = await (async () => {
+// A machine from a few taps, with no AI: who stands on the box, what they do, a colour, and the words on the front.
+// It only writes a recipe. That goes through the same reading and the same whole turn as any other.
+const { shade } = m7;
+const { parseRecipe } = m1;
+
+const CREAM = "#ffe7c7", WHITE = "#fffaf0", DARK = "#2a1a1f", RED = "#c8322b", WOOD = "#a5613f";
+const oval = (x, y, w, h, color, more) => ({ shape: "oval", at: [x, y], size: [w, h], turn: 0, color, ...more }), box = (x, y, w, h, color, round = 0, more) => ({ shape: "box", at: [x, y], size: [w, h], turn: 0, color, round, ...more });
+const poly = (points, color, more) => ({ shape: "poly", points, color, ...more }), line = (points, width, color, more) => ({ shape: "line", points, width, color, smooth: true, ...more }), both = { mirror: true }, soft = { smooth: true };
+const eyes = (x, y, white, black, look = 1.5) => [oval(-x, y, white, white, WHITE, both), oval(-x + look, y, black, black * 1.2, DARK), oval(x + look, y, black, black * 1.2, DARK)];
+
+// Everybody is 38 mm tall up to the neck. A body stands on 0, and a head is drawn around the neck, so that it can nod.
+const NECK = 38, BELLY = 22;
+const torso = (c) => poly([[-16, 1], [-19, 18], [-10, 38], [10, 38], [19, 18], [16, 1], [0, 0.5]], c, soft), neck = (c) => box(0, 40, 15, 14, c, 4), chin = (c) => box(0, 1, 14, 14, c, 4);
+const WHO = {
+  cat: { label: "Cat", ten: "falls", body: (c, d) => [line([[13, 6], [25, 9], [25, 25]], 6, d), torso(c), oval(0, 16, 20, 26, CREAM), oval(-9, 4.5, 14, 8, CREAM, both), neck(c)],
+    head: (c, d) => [poly([[-21, 24], [-20, 45], [-6, 36]], c, both), poly([[-18, 32], [-17, 40], [-11, 36]], "#ffb7a0", both), chin(c), oval(0, 21, 46, 38, c), line([[0, 39], [0, 32]], 3, d), line([[-6, 38], [-5, 32]], 3, d, both), oval(0, 12, 24, 15, CREAM), ...eyes(9, 23, 12, 5.5), poly([[-3, 17], [3, 17], [0, 13.5]], "#c8443a"), line([[-5, 10], [-2, 9], [0, 12], [2, 9], [5, 10]], 1.3, DARK), line([[-12, 13], [-27, 15]], 0.9, DARK, both), line([[-12, 10.5], [-27, 9]], 0.9, DARK, both)] },
+  dog: { label: "Dog", ten: "jumps", body: (c, d) => [line([[13, 7], [23, 14], [24, 24]], 6, c), torso(c), oval(0, 15, 20, 24, CREAM), oval(-9, 4.5, 14, 8, d, both), neck(c), box(0, 35, 23, 5, RED, 2), oval(0, 31, 6, 6, "#ffd45c")],
+    head: (c, d) => [chin(c), oval(0, 21, 42, 38, c), oval(9, 24, 17, 19, d), oval(-21, 19, 13, 30, d, { turn: 10, mirror: true }), oval(0, 3.5, 8, 11, "#ef7f8c"), oval(0, 11, 26, 16, CREAM), ...eyes(8.500, 25, 10, 5.5), oval(0, 16, 10, 7, DARK), line([[-7, 9], [-3, 7], [0, 10], [3, 7], [7, 9]], 1.4, DARK)] },
+  frog: { label: "Frog", ten: "peeks", body: (c, d) => [oval(-14, 4, 20, 8, d, both), torso(c), oval(0, 17, 23, 27, "#f4f0b8"), line([[-15, 27], [-22, 17], [-17, 9]], 5, d, both), neck(c)],
+    head: (c, d) => [oval(-12, 36, 19, 19, c, both), chin(c), oval(0, 19, 50, 33, c), oval(-12, 37, 13, 13, WHITE, both), oval(-10, 37, 6, 7.5, DARK), oval(14, 37, 6, 7.5, DARK), line([[-18, 17], [-9, 11], [0, 9.5], [9, 11], [18, 17]], 2, DARK), oval(-3, 24, 2, 2, d, both), oval(-18, 21, 7, 5, "#f29a9a", both)] },
+  chicken: { label: "Chicken", ten: "dances", body: (c, d) => [line([[-6, 11], [-6, 2]], 3, "#e8892b", both), line([[-11, 1.6], [-2, 1.6]], 3, "#e8892b", both), oval(0, 22, 40, 34, c), oval(-18, 22, 12, 23, d, { turn: 12, mirror: true }), line([[-6, 21], [-3, 18], [0, 21], [3, 18], [6, 21]], 1.8, d), neck(c)],
+    head: (c, d) => [oval(-7, 38, 11, 12, RED, both), oval(0, 41, 12, 14, RED), chin(c), oval(0, 21, 36, 38, c), oval(0, 8, 8, 12, RED), ...eyes(8, 25, 12, 5, 0.5), poly([[-8, 18], [8, 18], [0, 9]], "#f2a02b"), line([[-6, 16], [6, 16]], 1.2, "#b5661a")] },
+  granny: { label: "Granny", ten: "spins", body: (c, d) => [oval(-8, 4, 14, 8, DARK, both), poly([[-22, 4], [-10, 38], [10, 38], [22, 4]], c), poly([[-11, 5], [-7, 27], [7, 27], [11, 5]], WHITE), line([[-11, 34], [-19, 24], [-9, 19]], 6, d, both), oval(0, 19, 12, 8, "#f0c09a"), neck("#f0c09a"), box(0, 37, 21, 5, WHITE, 2)],
+    head: (c) => [oval(0, 43, 19, 17, "#c9c9d2"), chin("#f0c09a"), oval(0, 23, 45, 39, "#d9d9e0"), oval(0, 18, 36, 33, "#f0c09a"), poly([[-18, 24], [-8, 34], [0, 30], [8, 34], [18, 24], [10, 41], [-10, 41]], "#d9d9e0", soft), line([[-16, 21], [16, 21]], 1.6, c), oval(-8, 20, 15, 14, c, both), oval(-8, 20, 11.5, 10.5, WHITE, both), oval(-7, 20, 4.5, 5.5, DARK), oval(9, 20, 4.5, 5.5, DARK), oval(-12, 10, 7, 4.5, "#ee9a8a", both), line([[-6, 8], [0, 5.5], [6, 8]], 1.8, "#9c3b34")] },
+  robot: { label: "Robot", ten: "nods", body: (c, d) => [box(-9, 6, 9, 12, d, 0, both), box(-10, 2.5, 14, 5, DARK, 1, both), box(0, 24, 38, 28, c, 4), line([[-20, 31], [-25, 22], [-21, 13]], 5, d, both), box(0, 23, 24, 15, WHITE, 2), oval(-6, 24, 6, 6, RED), oval(2, 24, 6, 6, "#ffd45c"), line([[7, 20], [7, 27]], 2, DARK), neck(d)],
+    head: (c, d) => [line([[0, 34], [0, 43]], 3, d), oval(0, 44, 9, 9, RED), chin(d), box(-22, 21, 8, 12, d, 2, both), box(0, 20, 42, 32, c, 5), box(-9, 25, 14, 12, "#fff0a8", 2, both), box(-7.5, 25, 5, 7, DARK, 1), box(10.5, 25, 5, 7, DARK, 1), box(0, 11, 24, 7, DARK, 2), line([[-6, 9], [-6, 13]], 1.5, WHITE, both), line([[0, 9], [0, 13]], 1.5, WHITE)] },
+};
+// [the figure, the wall behind, the front of the box]
+const COLORS = { orange: ["#e07a2f", "#8fd0d8", "#2f5d62"], yellow: ["#f2c230", "#6fb8b4", "#7a3b22"], green: ["#5cab58", "#f6bba6", "#2c5a45"], blue: ["#4f93d6", "#f0b84f", "#25406e"], purple: ["#9a74c9", "#f5d08a", "#4f3479"], pink: ["#ee7fa6", "#a9d8ee", "#8c2f5a"] };
+
+const up = (art, by) => art.map((s) => (s.points ? { ...s, points: s.points.map(([x, y]) => [x, y + by]) } : { ...s, at: [s.at[0], s.at[1] + by] })), X = -28;
+const whole = (w, c, d, low = 0) => up([...w.body(c, d), ...up(w.head(c, d), NECK)], -low), prop = (name, art, x = X) => ({ name, at: [x, 0], where: "front", art });
+const mover = (name, y, move, art, layer = 2) => ({ name, at: [X, y], layer, move, art });
+const DOES = {
+  jumps: { label: "Jumps", card: 190, words: [["The {W} Has Landed", "And again. And again."], ["Look, No Floor", "The floor would like a word."], ["Almost Touched the Ceiling", "It was only two metres off."]],
+    set: (n, w, c, d) => [[mover(n, 13, { do: "jump", by: 26, start: 20, end: 280 }, whole(w, c, d))], [prop("trampoline", [line([[-24, 8], [-27, 1.6]], 3, DARK, both), box(0, 8, 58, 6, "#3b3f58", 3), box(0, 9, 46, 2, "#8fd0d8", 1)])]] },
+  dances: { label: "Dances", card: 200, words: [["Nobody Is Watching", "The snail is watching."], ["{W} on the Dance Floor", "A doctor has advised against it."], ["One Good Song", "It has been on since March."]],
+    set: (n, w, c, d) => [[mover(n, 33, { do: "sway", by: 14, times: 2, start: 0 }, whole(w, c, d, BELLY))], [prop("dance floor", [box(0, 3.5, 66, 7, "#4a3566", 2), ...[-24, -12, 0, 12, 24].map((x, i) => oval(x, 4, 5, 4, ["#ffd45c", "#ef7f8c", "#8fd0d8"][i % 3]))])]] },
+  spins: { label: "Spins", card: 170, words: [["Slightly Too Much Coffee", "Six cups. It was a small spoon."], ["{W} Goes Round", "So does everything else now."], ["Looking for the Exit", "It was behind you. Now it isn't."]],
+    set: (n, w, c, d) => [[mover(n, 13, { do: "spin", turns: 2 }, whole(w, c, d))], [prop("little stage", [box(0, 4, 60, 8, RED, 2), box(0, 6, 60, 2, "#ffd45c")])]] },
+  peeks: { label: "Peeks out", card: 210, words: [["There Is No {W} Here", "Please look at another box."], ["Is It Gone Yet?", "The snail has not gone."], ["Best Hiding Place Ever", "Day nine. Nobody is looking."]],
+    set: (n, w, c, d) => [[mover(n, 16, { do: "jump", by: 26, start: 10, end: 340, hold: 40 }, [box(0, -4, 24, 16, n === "granny" ? c : n === "robot" ? d : c, 4), ...w.head(c, d)])], [prop("crate", [box(0, 25, 66, 50, WOOD), ...[8.5, 25, 41.5].map((y) => box(0, y, 58, 13, "#c98a5e", 1)), line([[-26, 7], [26, 43]], 5, WOOD, { smooth: false }), ...[-30, 30].flatMap((x) => [5, 45].map((y) => oval(x, y, 2.4, 2.4, DARK)))])]] },
+  falls: { label: "Falls over", card: 190, words: [["I Meant to Do That", "The banana says otherwise."], ["{W} Versus Banana", "The banana leads, 412 to 0."], ["Gravity Still Works", "Checked again this morning."]],
+    set: (n, w, c, d) => [[mover(n, 34, { do: "nod", by: -48, start: 40, end: 340, hold: 60 }, whole(w, c, d, BELLY))], [prop("banana skin", [poly([[-3, 14], [3, 14], [5, 7], [17, 1], [6, 2], [0, 1], [-6, 2], [-17, 1], [-5, 7]], "#ffd23f"), line([[0, 13], [0, 4]], 1.3, "#c4921a"), box(0, 15, 4, 5, "#6b4a1c", 1)], X + 24)]] },
+  nods: { label: "Nods off", card: 215, words: [["{W} at Work", "This meeting could have been a nap."], ["Just Resting My Eyes", "Since lunch. Tuesday's lunch."], ["Employee of the Month", "The other one is a snail."]],
+    set: (n, w, c, d) => [[mover(`${n} head`, NECK, { do: "turn", steps: [[0, 0], [150, 30], [260, -6], [320, 0]] }, w.head(c, d))], [{ name: `${n} body`, at: [X, 0], where: "behind", art: w.body(c, d) }, prop("desk", [box(0, 10, 62, 20, "#8c4a32", 1), box(0, 20, 68, 5, "#5f2f20", 2), box(-20, 26, 9, 9, WHITE, 1), box(0, 10, 14, 4, "#ffd45c", 1)])]] },
+};
+
+// The snail is the jury. Everybody has exactly one trick that it gives a 10.
+const DIGITS = ["1,1 -1,1 -1,-1 1,-1 1,1", "-.6,.6 0,1 0,-1", "-1,1 1,1 1,0 -1,0 -1,-1 1,-1", "-1,1 1,1 1,-1 -1,-1/-.4,0 1,0", "-1,1 -1,0 1,0/1,1 1,-1", "1,1 -1,1 -1,0 1,0 1,-1 -1,-1", "1,1 -1,1 -1,-1 1,-1 1,0 -1,0", "-1,1 1,1 -.2,-1", "1,1 -1,1 -1,-1 1,-1 1,1/-1,0 1,0", "1,0 -1,0 -1,1 1,1 1,-1 -1,-1"].map((s) => s.split("/").map((l) => l.split(" ").map((p) => p.split(",").map(Number))));
+function score({ who, does }) { if (WHO[who].ten === does) return 10; return 1 + ((Object.keys(WHO).indexOf(who) * 5 + Object.keys(DOES).indexOf(does) * 7 + 2) % 9); }
+const jury = (n, start) => {
+  const digits = String(n).split("").map(Number), wide = digits.length > 1 ? 3 : 4.2;
+  const ink = digits.flatMap((g, i) => DIGITS[g].map((l) => line(l.map(([x, y]) => [x * wide + (digits.length > 1 ? (i ? 4.5 : -5) : 0), 22 + y * 6.500]), 2.6, n === 10 ? "#2c7a45" : RED, { smooth: false })));
+  return [{ name: "score", at: [62, 4], layer: 1, move: { do: "jump", by: 30, start, end: start + 260, hold: 20 }, art: [box(0, 6, 5, 12, "#b9824e"), oval(0, 22, 28, 28, WHITE), ...ink] },
+    prop("snail", [poly([[-24, 1], [-25, 8], [-10, 9], [22, 7], [27, 1]], "#d9b98a", soft), line([[-21, 6], [-23, 17]], 7, "#d9b98a"), line([[-25, 18], [-28, 27]], 1.8, "#d9b98a"), line([[-21, 18], [-19, 27]], 1.8, "#d9b98a"), oval(-28, 28, 5, 5, WHITE), oval(-19, 28, 5, 5, WHITE), oval(-27.5, 28, 2.4, 2.4, DARK), oval(-18.5, 28, 2.4, 2.4, DARK), oval(4, 19, 34, 32, "#8a5a83"), oval(5, 18, 24, 22, "#b98ab0"), oval(6, 17, 14, 12, "#8a5a83"), oval(7, 16.5, 5, 4.5, "#e3c3dc"), line([[-26, 12], [-22, 12.5]], 1.2, DARK)], 62)];
+};
+
+const TEXTS = 3;
+const START = { who: "chicken", does: "falls", color: "yellow", words: 0 };
+const head = ({ who, color }) => WHO[who].head(COLORS[color][0], shade(COLORS[color][0], 0.72));
+function wording({ who, does, words }) { const own = typeof words === "string" && words.trim(), [name, tail] = DOES[does].words[own || typeof words === "string" ? 0 : words % TEXTS]; return { name: own ? words.trim().slice(0, 32) : name.replace("{W}", WHO[who].label), line: tail }; }
+function cast(pick) {
+  const { who, does, color } = pick, [c, wall, front] = COLORS[color], d = shade(c, 0.72), act = DOES[does], [movers, still] = act.set(who, WHO[who], c, d), [card, snail] = jury(score(pick), act.card);
+  return parseRecipe({ ...wording(pick), wall, box: front, tune: TUNES[who], movers: [...movers, card], still: [...still, snail] });
+}
+// Old songs that belong to everybody, two turns of the handle long.
+const TUNES = {
+  cat: "E - D - C - - - E - D - C - - - G - F F E - - - G - F F E - - -",
+  dog: "G G D D E E D D G G A A B - G - B - c c c - - - A - B B B - - -",
+  frog: "G A G F E F G - D E F - E F G - G A G F E F G - D - G - E C - -",
+  chicken: "G G G D E E D - B B A A G - - - G G G D E E D - B B A A G - - -",
+  granny: "C C G G A A G - F F E E D D C - G G F F E E D - G G F F E E D -",
+  robot: "G A B G G A B G B c d - B c d - d d B G d d B G G D G - G D G -",
+};
+// Which taps made this machine? So that you can go on with one you made before.
+function recall(recipe) {
+  const who = Object.keys(WHO).find((k) => recipe.movers?.[0]?.name.split(" ")[0] === k), color = Object.keys(COLORS).find((k) => COLORS[k][2] === recipe.box); if (!who || !color) return null;
+  const body = JSON.stringify([recipe.movers, recipe.still]);
+  for (const does of Object.keys(DOES)) { const p = { who, does, color, words: 0 }, r = cast(p); if (JSON.stringify([r.movers, r.still]) !== body) continue; for (let i = 0; i < TEXTS; i++) if (wording({ ...p, words: i }).name === recipe.name) return { ...p, words: i }; return { ...p, words: recipe.name }; }
+  return null;
+}
+
+return { WHO, COLORS, DOES, score, TEXTS, START, head, wording, cast, recall };
+})();
+// src/core/prompt.js
+const m10 = await (async () => {
 // Everything an AI has to know to design a machine.
 const { SHAPES, MOVES } = m1;
 
@@ -740,7 +874,7 @@ THE SPACE
 THE RECIPE is one JSON object:
 - "name": up to 32 characters, printed large on the box. "line": one short, dry, funny caption, up to 110 characters.
 - "wall": background color, "box": color of the box front, dark enough for white letters. Both like "#e09f3e".
-- "tune": 16 notes that play as the handle turns, one turn long: C D E F G A B, lower case for the next octave, and - for a rest, separated by spaces.
+- "tune": 16 notes that play as the handle turns, one turn long: C D E F G A B, lower case for the next octave, and - for a rest, separated by spaces. 32 notes last two turns.
 - "movers": 1 to 4 figures that move. "still": up to 6 things that don't.
 
 EACH MOVER: { "name", "at": [x, y], "layer", "move", "art" }
@@ -786,7 +920,7 @@ const fixPrompt = (problems, recipe) => `crankling turned the machine through a 
 return { EXAMPLE, GUIDE, chatPrompt, changePrompt, fixPrompt };
 })();
 // src/web/sheet.js
-const m9 = await (async () => {
+const m11 = await (async () => {
 // The pages for the printer, in real millimetres. Every page stays inside 190 x 257 mm, so A4 and Letter both work.
 const { look } = m7;
 const { CARD, GRIP, STRAP } = m5;
@@ -924,10 +1058,11 @@ function sheets(report) {
 return { pack, drawing, shopping, sheets };
 })();
 // src/web/sound.js
-const m10 = await (async () => {
+const m12 = await (async () => {
 // Every sound is made here from plain waves and noise. There are no audio files.
 let ctx = null, out = null, creak = null, muted = false;
 const isMuted = () => muted;
+const isHeard = () => !muted && ctx?.state === "running";
 function mute(v) { muted = v; if (out) out.gain.value = v ? 0 : 0.8; }
 let noise = null;
 function wake() {
@@ -940,21 +1075,74 @@ function wake() {
   if (ctx.state === "suspended") ctx.resume();
 }
 function turning(speed, load) { // degrees a second, and 0 to 1 for how hard the cams push right now
-  if (!creak) return; const v = Math.min(1, Math.abs(speed) / 360), t = ctx.currentTime; creak.saw.frequency.setTargetAtTime(14 + v * 60, t, 0.05); creak.a.frequency.setTargetAtTime(480 + load * 420, t, 0.06); creak.g.gain.setTargetAtTime(v < 0.02 ? 0 : 0.05 + 0.16 * load * Math.min(1, v * 4), t, 0.05);
+  if (!creak) return; const v = Math.min(1, Math.abs(speed) / 360), t = ctx.currentTime; creak.saw.frequency.setTargetAtTime(14 + v * 60, t, 0.05); creak.a.frequency.setTargetAtTime(480 + load * 420, t, 0.06); creak.g.gain.setTargetAtTime(v < 0.02 ? 0 : 0.02 + 0.07 * load * Math.min(1, v * 4), t, 0.05);
 }
 function tick(strong) {
-  if (!ctx) return; const t = ctx.currentTime, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; f.type = "bandpass"; f.frequency.value = strong ? 950 : 1900; f.Q.value = 6; g.gain.setValueAtTime(strong ? 0.8 : 0.28, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (strong ? 0.07 : 0.035)); s.connect(f).connect(g).connect(out); s.start(t, Math.random() * 0.8, 0.09);
+  if (!ctx) return; const t = ctx.currentTime, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; f.type = "bandpass"; f.frequency.value = strong ? 950 : 1900; f.Q.value = 6; g.gain.setValueAtTime(strong ? 0.3 : 0.1, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (strong ? 0.07 : 0.035)); s.connect(f).connect(g).connect(out); s.start(t, Math.random() * 0.8, 0.09);
 }
-const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-const notes = (tune) => { const l = tune.split(/\s+/).filter((c) => /^([A-Ga-g]|-)$/.test(c)).slice(0, 16); while (l.length < 16) l.push("-"); return l.map((c) => (c === "-" ? null : 523.25 * 2 ** ((STEP[c.toUpperCase()] + (c === c.toLowerCase() ? 12 : 0)) / 12))); };
-function pluck(f) { // one tooth of a tiny music box
-  if (!ctx || !f) return; const t = ctx.currentTime; for (const [k, loud, long] of [[1, 0.2, 0.9], [2.76, 0.05, 0.25], [5.4, 0.02, 0.12]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + long); o.connect(g).connect(out); o.start(t); o.stop(t + long); }
+function pluck(f, { loud = 1, wait = 0, long = 1 } = {}) { // one tooth of a tiny music box
+  if (!ctx || !f) return; const t = ctx.currentTime + wait; for (const [k, v, s] of [[1, 0.27, 1.5], [2.76, 0.05, 0.3], [5.4, 0.022, 0.12]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * loud, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + s * long); o.connect(g).connect(out); o.start(t); o.stop(t + s * long); }
+}
+function thump() { // a cardboard box lands on a table
+  if (!ctx) return; tick(true); const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.16); g.gain.setValueAtTime(0.7, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24); o.connect(g).connect(out); o.start(t); o.stop(t + 0.25);
 }
 
-return { isMuted, mute, wake, turning, tick, notes, pluck };
+return { isMuted, isHeard, mute, wake, turning, tick, pluck, thump };
+})();
+// src/web/trip.js
+const m13 = await (async () => {
+// The trip to a chatbot and back: one tap out, one tap home, and nothing lost on the way.
+// Everything is kept in this browser only. Private windows and blocked storage just forget.
+const $ = (id) => document.getElementById(id);
+function shelfOf(app) {
+  const name = `${app}:mine`, get = (k, or) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } }, set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* the visitor's browser keeps nothing */ } };
+  const list = () => { const l = get(name, []); return Array.isArray(l) ? l.filter((r) => r && typeof r === "object") : []; };
+  return {
+    list, keep(r) { const s = JSON.stringify(r); set(name, [r, ...list().filter((o) => JSON.stringify(o) !== s)].slice(0, 12)); },
+    clear() { for (const k of ["mine", "wish", "away"]) set(`${app}:${k}`, null); },
+    get wish() { const w = get(`${app}:wish`, ""); return typeof w === "string" ? w.slice(0, 600) : ""; }, set wish(v) { set(`${app}:wish`, v || null); },
+    // A trip is forgotten after an hour, so an old one never greets a new visit.
+    get away() { return Date.now() - Number(get(`${app}:away`, 0)) < 36e5; }, set away(on) { set(`${app}:away`, on ? Date.now() : null); },
+  };
+}
+
+// Copies during the tap itself. A new tab opens at once after it, and by then it would be too late.
+function copyNow(text) {
+  const t = document.createElement("textarea"), was = document.activeElement; t.value = text; t.readOnly = true; t.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px"; document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch { /* tried below */ } t.remove(); was?.focus?.({ preventScroll: true });
+  if (ok) return Promise.resolve(true); return navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
+}
+
+function trip({ shelf, request, answer, say }) {
+  let sent = ""; const canPaste = !!navigator.clipboard?.readText, bar = $("back");
+  const wait = (on) => { shelf.away = on; document.body.classList.toggle("away", on); bar.hidden = !on; $("paste").hidden = !canPaste; };
+  const leave = async (text) => { sent = text.trim(); const ok = await copyNow(text); if (ok) wait(true); say(ok ? "Copied. Paste it into the chat and send it." : "Your browser didn't allow copying."); };
+  document.querySelectorAll("[data-chat]").forEach((a) => a.addEventListener("click", () => leave(request())));
+  $("copy").onclick = () => leave(request());
+  $("wish").value = shelf.wish; $("wish").addEventListener("input", () => { shelf.wish = $("wish").value; });
+  const byHand = (why) => { say(why); $("answer").scrollIntoView({ block: "center" }); $("answer").focus({ preventScroll: true }); };
+  for (const b of document.querySelectorAll("[data-paste]")) b.onclick = async () => {
+    if (!canPaste) { byHand("Hold your finger in the box, then choose Paste."); return; }
+    let text; try { text = await navigator.clipboard.readText(); } catch { byHand("Paste it into this box."); return; }
+    if (!text.trim()) { say("Nothing is copied yet. Copy your AI's answer first."); return; }
+    if (sent && text.replace(/\r/g, "").trim() === sent.replace(/\r/g, "")) { say("That's your request, not the answer. Send it to your AI, then copy what it says."); return; }
+    answer(text);
+  };
+  $("later").onclick = () => wait(false);
+  if (shelf.away) wait(true);
+  return { home: () => wait(false), leave };
+}
+
+// The phone's own share menu where there is one, and a copied link everywhere else.
+async function send({ title, url, text, copied, say }) {
+  if (url && navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  say((await copyNow(url || text)) ? copied : "Your browser didn't allow copying.");
+}
+
+return { shelfOf, copyNow, trip, send };
 })();
 // src/web/examples.js
-const m11 = await (async () => {
+const m14 = await (async () => {
 const EXAMPLES = {"cat": {"name":"Every Single Time","line":"He knows exactly what he is doing.","wall":"#f0b84f","box":"#2f5d62","tune":"C - E - G - E - D - F - A G F D","movers":[{"name":"paw","at":[-33,45],"layer":2,"move":{"do":"nod","by":36,"start":20,"end":250,"hold":60},"art":[{"shape":"poly","points":[[-9,-8],[-9,8],[6,10],[40,30],[49,33],[54,27],[51,20],[14,-6]],"smooth":true,"color":"#e07a2f"},{"shape":"line","points":[[8,8],[13,-1]],"width":2.4,"smooth":true,"color":"#b9551a"},{"shape":"line","points":[[18,16],[23,6]],"width":2.4,"smooth":true,"color":"#b9551a"},{"shape":"line","points":[[27,20],[32,11]],"width":2.4,"smooth":true,"color":"#b9551a"},{"shape":"oval","at":[48,26],"size":[15,14],"color":"#ffe7c7"},{"shape":"line","points":[[50,30],[54,28]],"width":1.2,"smooth":true,"color":"#2a1a1f"},{"shape":"line","points":[[49,26],[54,24]],"width":1.2,"smooth":true,"color":"#2a1a1f"}]},{"name":"cup","at":[48,39],"layer":1,"move":{"do":"nod","by":52,"start":110,"end":350,"hold":50},"art":[{"shape":"line","points":[[10,18],[19,18],[19,7],[10,6]],"width":4,"smooth":true,"color":"#d8432f"},{"shape":"poly","points":[[-13,24],[13,24],[9,-5],[-9,-5]],"color":"#d8432f"},{"shape":"oval","at":[0,24],"size":[26,6],"color":"#7a3b22"},{"shape":"box","at":[0,9],"size":[21,5],"color":"#fffaf0"},{"shape":"oval","at":[-4.5,15],"size":[3.4,4.4],"color":"#2a1a1f"},{"shape":"oval","at":[4.5,15],"size":[3.4,4.4],"color":"#2a1a1f"},{"shape":"oval","at":[0,9],"size":[5,4],"color":"#2a1a1f"}]},{"name":"face","at":[-58,64],"layer":3,"move":{"do":"sway","by":9,"times":1,"start":200},"art":[{"shape":"poly","points":[[-25,30],[-23,51],[-9,42]],"smooth":true,"color":"#e07a2f","mirror":true},{"shape":"poly","points":[[-21,36],[-20,45],[-13,41]],"smooth":true,"color":"#ffb7a0","mirror":true},{"shape":"oval","at":[0,24],"size":[56,44],"color":"#e07a2f"},{"shape":"oval","at":[0,13],"size":[30,18],"color":"#ffe7c7"},{"shape":"line","points":[[0,45],[0,36]],"width":3.4,"smooth":true,"color":"#b9551a"},{"shape":"line","points":[[-8,44],[-7,37]],"width":3.4,"smooth":true,"color":"#b9551a","mirror":true},{"shape":"oval","at":[-12,25],"size":[16,13],"color":"#fffaf0","mirror":true},{"shape":"oval","at":[-9,24],"size":[7,9],"color":"#2a1a1f"},{"shape":"oval","at":[15,24],"size":[7,9],"color":"#2a1a1f"},{"shape":"line","points":[[-21,31],[-4,30]],"width":4,"smooth":true,"color":"#e07a2f","mirror":true},{"shape":"line","points":[[-20,29.5],[-4,28.5]],"width":1.6,"smooth":true,"color":"#b9551a","mirror":true},{"shape":"poly","points":[[-3.5,18],[3.5,18],[0,14]],"smooth":true,"color":"#c8443a"},{"shape":"line","points":[[-7,11],[-3,9.5],[0,13],[3,9.5],[7,11]],"width":1.4,"smooth":true,"color":"#2a1a1f"},{"shape":"line","points":[[-13,13],[-31,16]],"width":0.9,"smooth":true,"color":"#2a1a1f","mirror":true},{"shape":"line","points":[[-13,11],[-31,9]],"width":0.9,"smooth":true,"color":"#2a1a1f","mirror":true},{"shape":"oval","at":[0,0],"size":[16,14],"color":"#e07a2f"}]}],"still":[{"name":"cat","at":[-58,0],"where":"behind","art":[{"shape":"line","points":[[18,5],[-24,4],[-32,14],[-28,26]],"width":9,"smooth":true,"color":"#b9551a"},{"shape":"poly","points":[[-24,2],[-26,28],[-15,60],[0,72],[17,62],[30,48],[37,38],[26,24],[24,2],[0,0.5]],"smooth":true,"color":"#e07a2f"},{"shape":"poly","points":[[-11,3],[-12,30],[0,52],[12,30],[11,3]],"smooth":true,"color":"#ffe7c7"},{"shape":"line","points":[[-23,30],[-14,33]],"width":3,"smooth":true,"color":"#b9551a"},{"shape":"line","points":[[-24,20],[-15,22]],"width":3,"smooth":true,"color":"#b9551a"},{"shape":"oval","at":[-12,4.5],"size":[18,9],"color":"#ffe7c7","mirror":true}]},{"name":"table","at":[40,0],"where":"behind","art":[{"shape":"poly","points":[[-25,48],[31,48],[34,34],[-31,34]],"color":"#a5613f"},{"shape":"box","at":[1.5,30],"size":[66,8],"color":"#7a3f2b","round":2},{"shape":"box","at":[-24,13],"size":[6,26],"color":"#5f2f20"},{"shape":"box","at":[27,13],"size":[6,26],"color":"#5f2f20"},{"shape":"box","at":[1,17],"size":[50,4],"color":"#5f2f20"}]}]},
 "toast": {"name":"Too Much Coffee","line":"The toaster was fine yesterday.","wall":"#e98a7a","box":"#3a4a8c","tune":"C E G c - c - G - E - C D - E -","movers":[{"name":"first toast","at":[-20,20],"layer":1,"move":{"do":"jump","by":27,"start":10,"end":235},"art":[{"shape":"poly","points":[[-15,0],[-15,30],[-19,36],[-15,44],[0,47],[15,44],[19,36],[15,30],[15,0],[0,-1]],"smooth":true,"color":"#b06a2c"},{"shape":"poly","points":[[-11.5,3],[-11.5,30],[-15,36],[-12,41],[0,43],[12,41],[15,36],[11.5,30],[11.5,3],[0,2.5]],"smooth":true,"color":"#f3cd86"},{"shape":"oval","at":[-5.5,31],"size":[7,9],"color":"#fffaf0","mirror":true},{"shape":"oval","at":[-5,31],"size":[3,4.5],"color":"#2a1a1f","mirror":true},{"shape":"oval","at":[0,21],"size":[7,8],"color":"#2a1a1f"}]},{"name":"second toast","at":[22,20],"layer":2,"move":{"do":"jump","by":27,"start":190,"end":415},"art":[{"shape":"poly","points":[[-15,0],[-15,30],[-19,36],[-15,44],[0,47],[15,44],[19,36],[15,30],[15,0],[0,-1]],"smooth":true,"color":"#8a4d20"},{"shape":"poly","points":[[-11.5,3],[-11.5,30],[-15,36],[-12,41],[0,43],[12,41],[15,36],[11.5,30],[11.5,3],[0,2.5]],"smooth":true,"color":"#e3b063"},{"shape":"line","points":[[-9,30],[-3,30]],"width":1.8,"smooth":true,"color":"#2a1a1f","mirror":true},{"shape":"line","points":[[-5,22],[0,20],[5,22]],"width":1.8,"smooth":true,"color":"#2a1a1f"},{"shape":"oval","at":[-9,24],"size":[5,3.5],"color":"#e98a7a","mirror":true}]},{"name":"mouse","at":[74,16],"layer":1,"move":{"do":"nod","by":-26,"start":20,"end":200,"hold":20},"art":[{"shape":"line","points":[[6,-6],[16,-8],[20,2],[16,10]],"width":2.4,"smooth":true,"color":"#e7a0a8"},{"shape":"oval","at":[0,2],"size":[24,30],"color":"#8b8fa3"},{"shape":"oval","at":[1,-1],"size":[14,20],"color":"#d9dbe6"},{"shape":"oval","at":[-11,26],"size":[15,15],"color":"#8b8fa3","mirror":true},{"shape":"oval","at":[-11,26],"size":[8.5,8.5],"color":"#f1b6bd","mirror":true},{"shape":"oval","at":[0,18],"size":[25,21],"color":"#8b8fa3"},{"shape":"oval","at":[-5,20],"size":[7,8],"color":"#fffaf0","mirror":true},{"shape":"oval","at":[-5.5,20],"size":[3.2,4.2],"color":"#2a1a1f"},{"shape":"oval","at":[4.5,20],"size":[3.2,4.2],"color":"#2a1a1f"},{"shape":"oval","at":[0,13.5],"size":[5,3.6],"color":"#d8576a"},{"shape":"oval","at":[0,9],"size":[5,4],"color":"#2a1a1f"}]}],"still":[{"name":"toaster","at":[0,0],"where":"front","art":[{"shape":"box","at":[-26,2.5],"size":[12,5],"color":"#2a1a1f","mirror":true},{"shape":"box","at":[0,25],"size":[92,42],"color":"#4fb3a9","round":15},{"shape":"box","at":[0,41],"size":[72,4],"color":"#2c7f78","round":2},{"shape":"box","at":[0,10],"size":[92,7],"color":"#2c7f78","round":3},{"shape":"line","points":[[-36,22],[-36,35]],"width":3.5,"smooth":true,"color":"#9fe0d6"},{"shape":"oval","at":[-15,28],"size":[17,19],"color":"#fffaf0","mirror":true},{"shape":"oval","at":[-13,27],"size":[8,10],"color":"#2a1a1f","mirror":true},{"shape":"oval","at":[-11.5,30],"size":[3,3],"color":"#fffaf0"},{"shape":"oval","at":[14.5,30],"size":[3,3],"color":"#fffaf0"},{"shape":"line","points":[[-10,14.5],[-5,18],[0,15],[5,18],[10,14.5]],"width":2.2,"smooth":true,"color":"#2a1a1f"},{"shape":"oval","at":[-28,20],"size":[9,6],"color":"#f4a79a","mirror":true},{"shape":"oval","at":[37,24],"size":[7,7],"color":"#f0c34f"}]},{"name":"mug","at":[-68,0],"where":"behind","art":[{"shape":"line","points":[[-9,20],[-19,20],[-19,8],[-9,7]],"width":4,"smooth":true,"color":"#f0c34f"},{"shape":"box","at":[0,14],"size":[25,27],"color":"#f0c34f","round":3},{"shape":"oval","at":[0,27],"size":[25,6],"color":"#5a2d1c"},{"shape":"line","points":[[-5,31],[-8,38],[-3,44],[-6,51]],"width":2.6,"smooth":true,"color":"#fffaf0"},{"shape":"line","points":[[5,31],[2,38],[7,44],[4,51]],"width":2.6,"smooth":true,"color":"#fffaf0"},{"shape":"line","points":[[-6,17],[-3,14],[0,17],[3,14],[6,17]],"width":1.8,"smooth":true,"color":"#2a1a1f"}]}]},
 "santa": {"name":"One Mince Pie Too Many","line":"He said that last year as well.","wall":"#39567d","box":"#a5282c","tune":"G - E - G - E - G - c - B A G -","movers":[{"name":"left leg","at":[-46,86],"layer":2,"move":{"do":"sway","by":20,"times":2},"art":[{"shape":"box","at":[0,10],"size":[13,28],"color":"#c8322b","round":4},{"shape":"box","at":[0,23],"size":[15,6],"color":"#fffaf0","round":3},{"shape":"poly","points":[[-7,25],[-7,38],[-18,42],[-19,49],[7,49],[7,25]],"smooth":true,"color":"#2a1a1f"}]},{"name":"right leg","at":[-18,86],"layer":1,"move":{"do":"sway","by":20,"times":2,"start":90},"art":[{"shape":"box","at":[0,10],"size":[13,28],"color":"#c8322b","round":4},{"shape":"box","at":[0,23],"size":[15,6],"color":"#fffaf0","round":3},{"shape":"poly","points":[[-7,25],[-7,49],[19,49],[18,42],[7,38],[7,25]],"smooth":true,"color":"#2a1a1f"}]},{"name":"reindeer","at":[52,46],"layer":2,"move":{"do":"nod","by":-24,"start":30,"end":350,"hold":50,"times":1},"art":[{"shape":"line","points":[[-8,30],[-14,44],[-24,50]],"width":3.2,"smooth":true,"color":"#6b4226","mirror":true},{"shape":"line","points":[[-13,41],[-10,52]],"width":3.2,"smooth":true,"color":"#6b4226","mirror":true},{"shape":"poly","points":[[-10,26],[-26,33],[-28,25],[-12,19]],"smooth":true,"color":"#8a5a36","mirror":true},{"shape":"poly","points":[[-13,28],[-15,12],[-10,-6],[10,-6],[15,12],[13,28],[0,34]],"smooth":true,"color":"#a06b41"},{"shape":"oval","at":[0,-3],"size":[27,20],"color":"#d9ab7c"},{"shape":"oval","at":[0,2],"size":[13,10],"color":"#e0342f"},{"shape":"oval","at":[-2.5,4],"size":[3.5,2.5],"color":"#ff9d92"},{"shape":"oval","at":[-7,18],"size":[8,10],"color":"#fffaf0","mirror":true},{"shape":"oval","at":[-8,17],"size":[4,5.5],"color":"#2a1a1f"},{"shape":"oval","at":[6,17],"size":[4,5.5],"color":"#2a1a1f"},{"shape":"line","points":[[-12,25],[-4,24]],"width":2,"smooth":true,"color":"#6b4226","mirror":true},{"shape":"line","points":[[-5,-8],[5,-7]],"width":1.6,"smooth":true,"color":"#2a1a1f"}]}],"still":[{"name":"chimney","at":[-32,0],"where":"behind","art":[{"shape":"box","at":[0,38],"size":[58,76],"color":"#b5533c"},{"shape":"box","at":[0,79],"size":[70,14],"color":"#8f3b2a","round":2},{"shape":"line","points":[[-29,8],[29,8]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[-29,22],[29,22]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[-29,36],[29,36]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[-29,50],[29,50]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[-29,64],[29,64]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[-12,8],[-12,22]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[14,8],[14,22]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[0,22],[0,36]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[-12,36],[-12,50]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[14,36],[14,50]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[0,50],[0,64]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[-12,64],[-12,78]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"line","points":[[14,64],[14,78]],"width":1.2,"smooth":true,"color":"#e6b9a0"},{"shape":"poly","points":[[-37,82],[-34,91],[-22,88],[-10,93],[2,88],[14,93],[26,88],[35,91],[37,82],[0,80]],"smooth":true,"color":"#fffaf0"}]},{"name":"deer body","at":[52,0],"where":"behind","art":[{"shape":"poly","points":[[-15,8],[-16,30],[-8,54],[8,54],[16,30],[15,8],[0,5]],"smooth":true,"color":"#a06b41"},{"shape":"oval","at":[0,22],"size":[17,30],"color":"#d9ab7c"},{"shape":"box","at":[-8,6],"size":[7,12],"color":"#6b4226","mirror":true},{"shape":"line","points":[[-10,41],[0,38],[10,41]],"width":4,"smooth":true,"color":"#c8322b"},{"shape":"oval","at":[0,35],"size":[6,6],"color":"#ffd45c"}]},{"name":"roof","at":[0,0],"where":"front","art":[{"shape":"poly","points":[[-84,0.5],[-84,13],[-60,9],[-30,15],[0,10],[30,15],[60,9],[84,14],[84,0.5],[0,0]],"smooth":true,"color":"#fffaf0"}]}]},
@@ -971,28 +1159,30 @@ const { parseRecipe, RecipeError } = m1;
 const { check } = m3;
 const { brief } = m6;
 const { GRIP } = m5;
-const { look, at } = m7;
-const { chatPrompt, changePrompt, fixPrompt } = m8;
-const { sheets, shopping } = m9;
-const { wake, mute, isMuted, turning, tick, pluck, notes } = m10;
-const { EXAMPLES } = m11;
+const { look, at, PAPER } = m7;
+const { notes, passed, tooth } = m8;
+const { paths } = m2;
+const { WHO, DOES, COLORS, TEXTS, START, cast, head, recall, score, wording } = m9;
+const { chatPrompt, changePrompt, fixPrompt } = m10;
+const { sheets, shopping } = m11;
+const { wake, mute, isMuted, isHeard, turning, tick, pluck, thump } = m12;
+const { send, shelfOf, trip } = m13;
+const { EXAMPLES } = m14;
 
 // Without a graphics card, a canvas is only smooth when it is drawn on the processor. With one, it is the other way round.
 const gl = document.createElement("canvas").getContext("webgl", { failIfMajorPerformanceCaveat: true }), card = gl?.getExtension("WEBGL_debug_renderer_info");
 const slow = !gl || (card && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(card.UNMASKED_RENDERER_WEBGL)));
 const $ = (id) => document.getElementById(id), stage = $("stage"), pen = stage.getContext("2d", { willReadFrequently: Boolean(slow) }), online = location.protocol.startsWith("http"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, BIG = getComputedStyle(document.documentElement).getPropertyValue("--big");
-let report = null, failed = null, problems = [], link = "", turn = 0, speed = 0, auto = !calm, open = 0, want = 0, view = null, scale = 1, grab = null, tune = [], loads = [];
+let report = null, failed = null, problems = [], link = "", turn = 0, speed = 0, auto = !calm, open = 0, want = 0, view = null, scale = 1, grab = null, tune = [], loads = [], enter = null, floats = [], making = false, pick = null, shown = null;
+const mine = shelfOf("crankling");
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
-async function copy(value, done) {
-  try { await navigator.clipboard.writeText(value); } catch {
-    const t = document.createElement("textarea"); t.value = value; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove();
-    if (!ok) { toast("Your browser didn't allow copying."); return; }
-  }
-  toast(done);
-}
 const items = (ul, list) => ul.replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
-function trouble(title, list, fixable = true) { problems = list; $("trouble").hidden = !list.length; $("fix").hidden = !fixable; $("trouble").querySelector("h3").textContent = title; $("trouble").querySelector("p").textContent = fixable ? "That happens a lot. Copy this, and paste it into the same chat." : ""; $("trouble").querySelector("details").open = !fixable; items($("trouble").querySelector("ul"), list.slice(0, 5)); }
+const chatter = () => typeof failed === "string" && !failed.includes("{"); // ordinary chat text, not a recipe
+function trouble(title, list, fixable = true) {
+  problems = list; const box = $("trouble"); box.hidden = !list.length; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request"; box.querySelector("h3").textContent = title;
+  box.querySelector("p").textContent = !fixable ? "" : chatter() ? list[0] : "That happens a lot. Copy this, and paste it into the same chat."; box.querySelector("details").hidden = chatter(); box.querySelector("details").open = !fixable; items(box.querySelector("ul"), list.slice(0, 5));
+}
 
 // Painting. One list of shapes, from back to front.
 function paint(ctx, ops, X, Y, k) {
@@ -1015,37 +1205,65 @@ function title(ctx, o, X, Y, k) {
   if (o.line) { let s = small; do { ctx.font = `600 ${s}px "Avenir Next", "Segoe UI", system-ui, sans-serif`; s *= 0.95; } while (ctx.measureText(o.line).width > o.wide * k && s > 4); ctx.fillText(o.line, x, y + all / 2 + small * 0.6); }
 }
 const ease = (t) => t * t * (3 - 2 * t), blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+// The entrance: the empty box drops onto the table, and then everybody pops up, one after the other.
+const LAND = 0.5, POP = 0.72, EACH = 0.14, SPRING = 0.5;
+const drop = (t) => (t < LAND ? (t / LAND) ** 2 - 1 : t < LAND + 0.22 ? -0.035 * Math.sin(((t - LAND) / 0.22) * Math.PI) : 0);
+const spring = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2);
+const popped = (ops, t) => ops.flatMap((o) => { if (o.pop === undefined) return [o]; const s = spring((t - POP - o.pop * EACH) / SPRING); return s < 0.02 ? [] : [{ ...o, p: o.p.map((q) => q.map(([x, y]) => [x, y * s])) }]; });
+function appear(late = false) { enter = calm ? null : { t: late ? POP : 0, heard: late ? 1 : 0 }; if (enter) speed = 0; }
+function arrive(dt) {
+  if (!enter) return; enter.t += dt; if (!enter.heard && enter.t >= LAND) { enter.heard = 1; thump(); }
+  const up = Math.floor((enter.t - POP) / EACH) + 2, all = enter.figures ?? 1; while (enter.heard < Math.min(up, all + 1)) { pluck([523, 659, 784, 1047, 1319, 1568, 2093][Math.min(6, enter.heard - 1)], { loud: 0.7, long: 0.4 }); enter.heard++; }
+  if (enter.t > POP + all * EACH + SPRING) enter = null;
+}
+// Every note that sounds flies off the handle.
+function fly(ctx, X, Y, dpr) {
+  const now = performance.now(); floats = floats.filter((f) => now - f.born < 1500);
+  for (const f of floats) {
+    const t = (now - f.born) / 1500, x = (X + f.x * scale + f.side * (8 + 22 * Math.sin(t * 4)) - 12 * t) * dpr, y = (Y + f.y * scale - 20 - 210 * t) * dpr, r = (small() ? 6 : 8) * dpr; ctx.globalAlpha = Math.min(1, 3 * (1 - t)); ctx.lineCap = ctx.lineJoin = "round";
+    for (const [c, w] of [[PAPER, 5 * dpr], [f.color, 0]]) { ctx.strokeStyle = ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.75, -0.35, 0, 7); ctx.fill(); if (w) { ctx.lineWidth = w; ctx.stroke(); } ctx.lineWidth = 2.6 * dpr + w; ctx.beginPath(); ctx.moveTo(x + r * 0.9, y - r * 0.2); ctx.lineTo(x + r * 0.9, y - r * 3.4); ctx.quadraticCurveTo(x + r * 1.2, y - r * 2.4, x + r * 2.1, y - r * 2); ctx.stroke(); }
+  }
+  ctx.globalAlpha = 1;
+}
+const small = () => innerWidth <= 900;
 function draw() {
   const dpr = Math.min(2, devicePixelRatio || 1), w = stage.clientWidth, h = stage.clientHeight; if (stage.width !== Math.round(w * dpr) || stage.height !== Math.round(h * dpr)) { stage.width = Math.round(w * dpr); stage.height = Math.round(h * dpr); }
-  pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, stage.width, stage.height); if (!report || w < 120 || h < 260) return;
-  const e = ease(open), v = look(report, turn, { open: e }), small = w < 700, area = [small ? 8 : 30, small ? 74 + 22 * e : 26 + 42 * e, w - (small ? 8 : 30), h - (small ? 146 : 170)], b = blend(frames[0], frames[1], e);
+  pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, stage.width, stage.height); if (!report || w < 120 || h < 150) return;
+  const e = ease(open), v = look(report, turn, { open: e }), phone = small(), away = document.body.classList.contains("away") && !making, sheet = making && phone;
+  const area = [phone ? 8 : 30, sheet ? 14 : phone ? 78 + 18 * e : away ? 100 : 26 + 42 * e, w - (phone ? 8 : 30), h - (sheet ? 12 : phone ? 158 : 170)], b = blend(frames[0], frames[1], e);
   scale = Math.min((area[2] - area[0]) / (b[2] - b[0]), (area[3] - area[1]) / (b[3] - b[1]), 4); const X = (area[0] + area[2]) / 2 - ((b[0] + b[2]) / 2) * scale, Y = area[3] - b[3] * scale; view = { crank: v.crank, X, Y };
-  paint(pen, v.ops, X * dpr, Y * dpr, scale * dpr);
+  if (enter) { enter.figures = v.figures; const fall = drop(enter.t) * h; paint(pen, v.ops.slice(0, 1), X * dpr, Y * dpr, scale * dpr); paint(pen, popped(v.ops.slice(1), enter.t), X * dpr, (Y + fall) * dpr, scale * dpr); }
+  else paint(pen, v.ops, X * dpr, Y * dpr, scale * dpr);
+  fly(pen, X, Y, dpr);
   const c = v.crank.center, g = $("grip"), r = Math.max(120, 100 * scale); g.style.left = `${X + (c[0] + 13) * scale}px`; g.style.top = `${Y + c[1] * scale}px`; g.style.width = g.style.height = `${r}px`; g.style.margin = `${-r / 2}px 0 0 ${-r / 2}px`;
-  const hint = $("hint"); hint.style.left = `${Math.min(w - 58, X + (c[0] + 34) * scale)}px`; hint.style.top = `${Y + (c[1] + GRIP + 9) * scale}px`;
+  const hint = $("hint"); hint.style.left = `${Math.min(w - 58, X + (c[0] + 34) * scale)}px`; hint.style.top = `${Math.min(Y + (c[1] + GRIP + 9) * scale, $("controls").offsetTop - 50)}px`; // never on the buttons
 }
 let frames = null;
 
 // The handle. It follows your hand both ways, and runs on a little when you let go.
-const STEP = 360 / 16;
 function turnTo(next) {
-  const from = turn; turn = next; const a = Math.floor(from / 15), b = Math.floor(turn / 15); if (a !== b) tick(false);
-  const p = Math.floor(from / STEP), q = Math.floor(turn / STEP); if (p !== q) { const k = q > p ? q : p; pluck(tune[((k % 16) + 16) % 16]); if (q > p ? q % 8 === 0 : p % 8 === 0) tick(true); }
+  const from = turn; turn = next; if (Math.floor(from / 15) !== Math.floor(turn / 15)) tick(false);
+  passed(from, turn).forEach((k, i) => {
+    if (k % 8 === 0) tick(true); const { high, low } = tooth(tune, k); if (!high) return; const loud = 0.65 + Math.min(0.35, Math.abs(speed) / 500), wait = i * 0.03; pluck(high, { loud, wait }); pluck(low, { loud: loud * 0.5, wait });
+    if (isHeard() && !calm && view) floats.push({ x: view.crank.tip[0], y: view.crank.tip[1], born: performance.now(), side: k % 2 ? 1 : -1, color: report.machine.recipe.box });
+  });
 }
 const angle = (e) => { const r = stage.getBoundingClientRect(), c = view.crank, x = (e.clientX - r.left - view.X) / scale - c.center[0] - 12, y = (e.clientY - r.top - view.Y) / scale - c.center[1]; return (Math.atan2(x / 0.8, -y) * 180) / Math.PI; };
 const turned = () => document.body.classList.add("turned");
-$("grip").addEventListener("pointerdown", (e) => { e.preventDefault(); wake(); setAuto(false); $("grip").focus({ preventScroll: true }); grab = { round: true, last: angle(e), to: turn }; $("grip").setPointerCapture(e.pointerId); });
+$("grip").addEventListener("pointerdown", (e) => { e.preventDefault(); wake(); enter = null; setAuto(false); $("grip").focus({ preventScroll: true }); grab = { round: true, last: angle(e), to: turn }; $("grip").setPointerCapture(e.pointerId); });
 $("grip").addEventListener("pointermove", (e) => { if (!grab?.round) return; const a = angle(e); let d = a - grab.last; d -= 360 * Math.round(d / 360); grab.last = a; grab.to += d; if (Math.abs(grab.to - turn) > 4) turned(); });
-stage.addEventListener("pointerdown", (e) => { wake(); setAuto(false); grab = { x: e.clientX, to: turn, from: turn }; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener("pointerdown", (e) => { const auto0 = auto; wake(); enter = null; setAuto(false); grab = { x: e.clientX, to: turn, from: turn, auto: auto0 }; stage.setPointerCapture(e.pointerId); });
 stage.addEventListener("pointermove", (e) => { if (!grab || grab.round) return; grab.to = grab.from + (e.clientX - grab.x) * 1.1; if (Math.abs(e.clientX - grab.x) > 6) turned(); });
+stage.addEventListener("pointercancel", () => { if (grab?.auto) setAuto(true); }); // it was the page that got scrolled, not the handle
 for (const el of [stage, $("grip")]) for (const t of ["pointerup", "pointercancel"]) el.addEventListener(t, () => { grab = null; });
 const held = new Set();
-$("grip").addEventListener("keydown", (e) => { const s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!s) return; e.preventDefault(); wake(); setAuto(false); turned(); held.add(s); });
+$("grip").addEventListener("keydown", (e) => { const s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!s) return; e.preventDefault(); wake(); enter = null; setAuto(false); turned(); held.add(s); });
 $("grip").addEventListener("keyup", (e) => { const s = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (s) held.delete(s); }); $("grip").addEventListener("blur", () => held.clear());
 let before = 0, spoken = 0;
 function frame(now) {
-  const dt = Math.min(0.05, (now - before) / 1000 || 0); before = now; const start = turn;
-  if (grab) { const go = grab.to - turn; if (Math.abs(go) > 0.01) turnTo(turn + go * Math.min(1, dt * 22)); if (dt) speed += ((turn - start) / dt - speed) * 0.35; }
+  const real = (now - before) / 1000 || 0, dt = Math.min(0.05, real); before = now; const start = turn; arrive(Math.min(0.12, real));
+  if (enter) speed = 0;
+  else if (grab) { const go = grab.to - turn; if (Math.abs(go) > 0.01) turnTo(turn + go * Math.min(1, dt * 22)); if (dt) speed += ((turn - start) / dt - speed) * 0.35; }
   else { const goal = held.size ? [...held].at(-1) * 200 : auto ? 105 : 0; speed += (goal - speed) * Math.min(1, dt * (goal ? 5 : 3.2)); if (Math.abs(speed) < 1.5 && !goal) speed = 0; if (speed) turnTo(turn + speed * dt); }
   if (open !== want) { open = calm ? want : want > open ? Math.min(want, open + dt * 1.5) : Math.max(want, open - dt * 1.5); }
   if (report) turning(speed, Math.min(1, loads.length ? at(loads, turn) : 0));
@@ -1060,28 +1278,35 @@ $("open").onclick = () => { wake(); setOpen(!want); };
 const speaker = () => { const m = isMuted(); $("sound").innerHTML = icon(SPEAK + (m ? '<path d="m17 9 5 6m0-6-5 6"/>' : '<path d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/>')); $("sound").setAttribute("aria-label", m ? "Turn the sound on" : "Turn the sound off"); };
 $("sound").onclick = () => { mute(!isMuted()); wake(); speaker(); };
 
-function load(input, { key = null, shared = false } = {}) {
+function load(input, { key = null, shared = false, live = false } = {}) {
   let r; try { r = check(parseRecipe(input)); } catch (e) {
-    if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input; trouble("Almost! Your AI needs one more go", e instanceof RecipeError ? e.problems : ["crankling couldn't build this. Ask your AI for a simpler scene."], !shared); return false;
+    if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input; trouble(chatter() ? "That isn't a machine yet" : "Almost! Your AI needs one more go", e instanceof RecipeError ? e.problems : ["crankling couldn't build this. Ask your AI for a simpler scene."], !shared); return false;
   }
-  report = r; failed = null; link = ""; const recipe = r.machine.recipe, b = brief(r); trouble("Almost! This would get stuck", r.problems); tune = notes(recipe.tune); turn = calm ? 60 : 0;
+  report = r; failed = null; link = ""; const recipe = r.machine.recipe, b = brief(r); trouble("Almost! This would get stuck", r.problems); tune = notes(recipe.tune); shown = key; if (!live) { turn = calm ? 60 : 0; if (r.works) appear(); else enter = null; }
   frames = [look(r, 0, { open: 0 }).bounds, look(r, 0, { open: 1 }).bounds];
   loads = Array.from({ length: 720 }, (_, i) => Math.min(1, r.machine.works.reduce((a, w, j) => a + (w.kind === "spin" ? 0.15 : Math.max(0, r.sim[j].lift[(i + 6) % 720] - r.sim[j].lift[i]) / 1.4), 0.12)));
-  for (const el of $("shelf").children) el.setAttribute("aria-current", String(el.dataset.key === key));
+  mark();
   document.documentElement.style.setProperty("--wall", recipe.wall); const [R, G, B] = [1, 3, 5].map((i) => parseInt(recipe.wall.slice(i, i + 2), 16)); document.body.classList.toggle("night", R * 0.3 + G * 0.59 + B * 0.11 < 130);
   $("title").textContent = recipe.name; document.title = `${recipe.name}, a crankling machine`; stage.setAttribute("aria-label", `A cardboard box with a handle. On top: ${[...recipe.movers, ...recipe.still].map((f) => f.name).join(", ")}. ${recipe.line}`);
   $("facts").textContent = r.works ? `The box is ${b.box.wide / 10} cm wide, ${b.box.deep / 10} cm deep and ${Math.round(b.box.high) / 10} cm high.` : "This one would get stuck. Fix it before you print it.";
   items($("checks"), [`Turned through 360 degrees in 720 steps, using the real outline of every cam.`, ...b.figures.map((f, i) => `${f.name}: ${f.turns ? `turns round ${f.turns} times for each turn of the handle` : `at most ${f.largest_error} from where it should be`}. ${f.jam_risk_percent}% of the side push that would jam it.`), `${b.hops_at_turns_a_minute ? `Nothing hops below ${b.hops_at_turns_a_minute} turns a minute.` : "Nothing hops at any speed a hand can do."}`, "Not checked: wobbly rods, slipping wheels, sloppy glue. Weights and rubbing are estimates."]);
   items($("needs"), shopping(r)); $("print").textContent = r.works ? "Print the parts" : "Fix it first"; $("print").classList.toggle("go", r.works);
+  $("make").textContent = recall(recipe) ? "Change it" : "Make your own";
   if (online) pack(recipe).then((z) => { if (report === r) link = `${location.origin}${location.pathname}#machine=${z}`; }, () => {});
   return true;
 }
 const mode = () => document.querySelector("[name=mode]:checked").value, hints = { new: "Grandma chasing a goose that stole her hat", change: "Give the cat a tiny crown" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
-$("copy").onclick = () => copy(mode() === "change" && report ? changePrompt($("wish").value, report.machine.recipe) : chatPrompt($("wish").value), "Copied. Now paste it into your AI.");
-$("fix").onclick = () => copy(fixPrompt(problems, failed ?? report?.machine.recipe), "Copied. Paste it into the same chat.");
-let typing; const top = () => { if (innerWidth <= 900) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); };
-function readAnswer() { if (!$("answer").value.trim()) { trouble("", []); return; } if (load($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (!problems.length) top(); if (problems.length) { setAuto(false); setOpen(true); speed = 0; turn = report.details[0].at ?? 0; } else setAuto(!calm); toast(problems.length ? "Almost. Copy the fix request for your AI." : "It works. Turn the handle."); } }
+const top = () => { if (small()) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }, clean = () => history.replaceState(null, "", location.pathname + location.search);
+const request = () => mode() === "change" && report ? changePrompt($("wish").value, report.machine.recipe) : chatPrompt($("wish").value);
+const travel = trip({ shelf: mine, say: toast, request, answer: (t) => { wake(); $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+$("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? report?.machine.recipe));
+let typing;
+function readAnswer() {
+  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (!load($("answer").value)) return;
+  if (making) making = showMaker(false); clean(); travel.home();
+  if (problems.length) { setAuto(false); setOpen(true); speed = 0; turn = report.details[0].at ?? 0; toast("Almost. Copy the fix request for your AI."); } else { top(); setOpen(false); setAuto(!calm); keepIt(); }
+}
 $("answer").addEventListener("paste", () => setTimeout(readAnswer)); $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
 
 function layout() { $("paper").innerHTML = report ? sheets(report).join("") : ""; }
@@ -1096,22 +1321,55 @@ async function unpack(s) {
   for (let part; !(part = await reader.read()).done;) { out += decoder.decode(part.value, { stream: true }); if (out.length > 90000) { reader.cancel(); throw new Error("too long"); } }
   return out + decoder.decode();
 }
-if (!online) $("share").textContent = "Copy the recipe to share";
-$("share").onclick = () => { if (link) copy(link, "Link copied."); else if (report) copy(JSON.stringify(report.machine.recipe), "Copied. Your friend can paste it into step 2."); };
+$("share").onclick = () => { if (report) send({ title: `${report.machine.recipe.name}, a crankling machine`, url: link, text: JSON.stringify(report.machine.recipe), say: toast, copied: link ? "Link copied. They get to turn the handle." : "Copied. Your friend can paste it into step 2." }); };
 const broken = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new machine."], false);
-async function fromLink() { if (!location.hash.startsWith("#machine=")) return false; const z = location.hash.match(/^#machine=([\w-]{1,24000})$/)?.[1]; try { if (!z) throw new Error("bad"); return load(JSON.parse(await unpack(z)), { shared: true }); } catch { broken(); return false; } }
+async function fromLink() { if (!location.hash.startsWith("#machine=")) return false; if (making) making = showMaker(false); const z = location.hash.match(/^#machine=([\w-]{1,24000})$/)?.[1]; try { if (!z) throw new Error("bad"); return load(JSON.parse(await unpack(z)), { shared: true }); } catch { broken(); return false; } }
 addEventListener("hashchange", fromLink);
 
-for (const [key, r] of Object.entries(EXAMPLES)) { // each button shows its own little machine
-  const b = document.createElement("button"), c = document.createElement("canvas"); b.dataset.key = key; b.title = r.name; b.setAttribute("aria-label", r.name); c.width = c.height = 132; b.append(c); $("shelf").append(b);
-  setTimeout(() => { const v = look(check(parseRecipe(r)), 80, { open: 0 }), q = v.bounds, k = 124 / Math.max(q[2] - q[0], q[3] - q[1]); paint(c.getContext("2d"), v.ops.filter((o) => !o.text), 66 - ((q[0] + q[2]) / 2) * k, 128 - q[3] * k, k); }, 200 + 160 * $("shelf").children.length);
-  b.onclick = () => { history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; load(r, { key }); };
+// The row of machines: yours first, then the examples. Each button shows its own little machine.
+const chips = new Map(); let queue = calm ? 200 : 2300; // after the first entrance
+function chip(key, r, own) {
+  const id = JSON.stringify(r); let b = chips.get(id); if (!b) {
+    b = document.createElement("button"); const c = document.createElement("canvas"); c.width = c.height = 132; b.append(c); chips.set(id, b); const now = own && report?.machine.recipe.name === r.name && JSON.stringify(report.machine.recipe) === id ? report : null;
+    const show = () => { let v; try { v = look(now ?? check(parseRecipe(r)), 80, { open: 0 }); } catch { b.remove(); return; } const q = v.bounds, k = 124 / Math.max(q[2] - q[0], q[3] - q[1]); paint(c.getContext("2d"), v.ops.filter((o) => !o.text), 66 - ((q[0] + q[2]) / 2) * k, 128 - q[3] * k, k); };
+    if (now) show(); else setTimeout(show, own ? 1200 : (queue += 160));
+  }
+  b.dataset.key = key; b.classList.toggle("own", own); b.title = String(r.name); b.setAttribute("aria-label", own ? `${r.name}, yours` : r.name);
+  b.onclick = () => { wake(); if (making) finish(false); clean(); $("answer").value = ""; load(r, { key: b.dataset.key }); if (own) setAuto(!calm); }; return b;
 }
-setAuto(auto); speaker();
+function mark() { for (const el of $("shelf").children) el.setAttribute("aria-current", String(el.dataset.key === shown)); }
+function fill() { const own = mine.list(); $("forget").hidden = !own.length && !mine.wish; $("shelf").replaceChildren(...own.map((r, i) => chip(`mine${i}`, r, true)), ...Object.entries(EXAMPLES).map(([k, r]) => chip(k, r, false))); mark(); }
+function keepIt() { mine.keep(report.machine.recipe); shown = "mine0"; fill(); $("shelf").scrollLeft = 0; }
+$("forget").onclick = () => { mine.clear(); $("wish").value = ""; travel.home(); if (shown?.startsWith("mine")) shown = null; fill(); toast("Forgotten. Nothing of yours is kept here now."); };
+
+// ---- Your own in a few taps, with no AI. ----
+function group(id, list, choose, make) { for (const k of Object.keys(list)) { const b = document.createElement("button"); b.dataset.pick = k; make(b, k); b.onclick = () => { wake(); choose(k); }; $(id).append(b); } }
+const change = (part) => { const moved = part.who || part.does; pick = { ...pick, ...part }; show(); if (moved) appear(true); };
+group("who", WHO, (who) => change({ who }), (b, k) => { const c = document.createElement("canvas"); c.width = c.height = 112; b.append(c); b.setAttribute("aria-label", WHO[k].label); });
+group("does", DOES, (does) => change({ does }), (b, k) => { b.textContent = DOES[k].label; });
+group("color", COLORS, (color) => change({ color }), (b, k) => { b.style.setProperty("--dot", COLORS[k][0]); b.setAttribute("aria-label", k); });
+function show() { // the machine and the buttons, after every tap
+  load(cast(pick), { live: true }); for (const id of ["who", "does", "color"]) for (const b of $(id).children) b.setAttribute("aria-pressed", String(b.dataset.pick === pick[id]));
+  for (const b of $("who").children) { const c = b.firstChild, x = c.getContext("2d"), all = paths(head({ who: b.dataset.pick, color: pick.color })).map((l) => ({ p: l.polys, f: l.color })), every = all.flatMap((l) => l.p); x.clearRect(0, 0, 112, 112); x.save(); x.translate(0, 112); x.scale(1, -1); paint(x, [{ p: every, f: PAPER, s: PAPER, w: 4, closed: true }, ...all], 56, 14, 1.92); x.restore(); }
+  if (document.activeElement !== $("words")) $("words").value = wording(pick).name; const n = score(pick); $("verdict").textContent = n === 10 ? "The snail says 10! It has never said that before." : `The snail says ${n}. Everybody has one trick worth 10.`;
+}
+let writing; $("words").addEventListener("input", () => { clearTimeout(writing); writing = setTimeout(() => change({ words: $("words").value.trim() || 0 }), 220); }); $("words").addEventListener("keydown", (e) => { if (e.key === "Enter") $("words").blur(); });
+$("other").onclick = () => change({ words: typeof pick.words === "number" ? (pick.words + 1) % TEXTS : 0 });
+$("surprise").onclick = () => { wake(); const any = (o, not) => { const l = Object.keys(o).filter((k) => k !== not); return l[Math.floor(Math.random() * l.length)]; }; change({ who: any(WHO, pick.who), does: any(DOES, pick.does), color: any(COLORS, pick.color), words: Math.floor(Math.random() * TEXTS) }); };
+const size = () => { if (making) document.documentElement.style.setProperty("--sheet", `${$("maker").offsetHeight}px`); }; addEventListener("resize", size);
+function showMaker(on) { $("maker").hidden = !on; $("label").hidden = on; document.body.classList.toggle("making", on); return on; }
+$("other").innerHTML = icon('<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4h-4"/>'); $("make").onclick = () => { wake(); pick = recall(report.machine.recipe) ?? pick ?? { ...START }; clean(); making = showMaker(true); setOpen(false); setAuto(!calm); show(); size(); appear(true); scrollTo({ top: 0 }); $("who").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); };
+function finish(play = true) { clearTimeout(writing); if ($("words").value.trim() !== wording(pick).name) { pick = { ...pick, words: $("words").value.trim() || 0 }; show(); } making = showMaker(false); keepIt(); if (!play) return; setAuto(!calm); appear(); scrollTo({ top: 0 }); $("make").focus({ preventScroll: true }); }
+$("done").onclick = () => { wake(); finish(); }; $("maker").addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); }); addEventListener("pagehide", () => { if (making) mine.keep(report.machine.recipe); });
+
+fill(); setAuto(auto); speaker();
 const given = $("machine-recipe"); // set when an AI agent saved this page with a machine inside
-if (!(await fromLink())) { const bad = location.hash.startsWith("#machine="); if (!(given && load(given.textContent, { shared: true }))) { const [key, r] = Object.entries(EXAMPLES)[0]; load(r, { key }); } if (bad) broken(); }
+if (!(await fromLink())) {
+  const bad = location.hash.startsWith("#machine="), last = mine.list()[0]; // a refresh brings back what you made last
+  if (!(given && load(given.textContent, { shared: true })) && !(last && !bad && load(last, { key: "mine0", shared: true }))) { const [key, r] = Object.entries(EXAMPLES)[0]; load(r, { key }); } if (bad) broken();
+}
 requestAnimationFrame(frame);
-window.crankling = { get turn() { return turn; }, set turn(v) { turn = v; }, get report() { return report; }, set open(v) { open = want = v; document.body.classList.toggle("opened", v > 0.5); draw(); }, layout, still: () => setAuto(false) };
+window.crankling = { get turn() { return turn; }, set turn(v) { enter = null; turn = v; }, get report() { return report; }, set open(v) { enter = null; open = want = v; document.body.classList.toggle("opened", v > 0.5); draw(); }, layout, still: () => { enter = null; setAuto(false); } };
 
 return {  };
 })();</script>

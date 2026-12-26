@@ -16,15 +16,16 @@
   <canvas id="stage" role="img" aria-label="A cardboard machine"></canvas>
   <div id="grip" role="slider" tabindex="0" aria-label="The handle. Use the left and right arrow keys to turn it" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
   <p id="hint"><span>Turn me</span></p>
-  <p id="brand"><b>crankling</b> Ask any AI for a moving cardboard machine. Then print it and build it.</p>
+  <p id="brand"><b>crankling</b> A cardboard machine that moves. Make one, print it, build it.</p>
   <h2 id="title"></h2>
-  <div id="controls"><button id="open" class="go">Open the box</button><button id="auto" aria-label="Turn by itself"></button><button id="sound" aria-label="Turn the sound off"></button></div>
-  <nav id="shelf" aria-label="Example machines"></nav>
+  <div id="little"><button id="auto" aria-label="Turn by itself"></button><button id="sound" aria-label="Turn the sound off"></button></div>
+  <div id="controls"><button id="make" class="go">Make your own</button><button id="open">Open the box</button></div>
+  <nav id="shelf" aria-label="Your machines and examples"></nav>
 </main>
 <aside id="label">
   <header>
     <h1>crankling</h1>
-    <p>Ask any AI for a moving cardboard machine. Turn the handle here, then print it and build it for real.</p>
+    <p>Make a moving cardboard machine, or ask any AI for one. Turn the handle here, then print it and build it.</p>
   </header>
   <section>
     <h2><b>1</b> What should happen?</h2>
@@ -33,12 +34,14 @@
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
     </div>
     <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
-    <button id="copy" class="go">Copy it for my AI</button>
-    <p class="small">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+    <p class="small">Ask your AI. This copies your request and opens the chat, ready to paste.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="plain">Use another AI: just copy it</button>
   </section>
   <section>
     <h2><b>2</b> Bring back the answer</h2>
-    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <button id="paste" class="go" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="2" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden>
       <h3></h3>
       <p></p>
@@ -50,13 +53,24 @@
     <h2><b>3</b> Build it for real</h2>
     <p class="small" id="facts" aria-live="polite"></p>
     <button id="print" class="go">Print the parts</button>
-    <button id="share">Copy the link</button>
+    <button id="share">Share it</button>
     <p class="small">Plan a weekend, because glue has to dry. An adult does the craft knife and the sharp tips. Nobody has built one yet, so be the first.</p>
     <details><summary>What do I need?</summary><ul id="needs"></ul></details>
     <details><summary>What did you check?</summary><ul id="checks"></ul></details>
+    <button id="forget" class="plain" hidden>Forget my machines on this device</button>
   </section>
 </aside>
+<div id="maker" role="dialog" aria-label="Make your own" hidden>
+  <h2>Who is on the box?</h2>
+  <div id="who" role="group" aria-label="Who stands on the box"></div>
+  <div id="does" role="group" aria-label="What they do"></div>
+  <div id="color" role="group" aria-label="Colour"></div>
+  <div id="writing"><input id="words" maxlength="32" autocomplete="off" aria-label="The words on the box"><button id="other" aria-label="Other words" title="Other words"></button></div>
+  <p id="verdict" role="status"></p>
+  <div id="end"><button id="surprise">Surprise me</button><button id="done" class="go">That's it!</button></div>
+</div>
 <div id="paper"></div>
+<div id="back" role="status" hidden><p><b>Got your answer?</b> Copy all of it in the chat, then:</p><button data-paste class="go">Paste it</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="toast" role="status"></div>
 <script type="module">/*SCRIPT*/</script>
 </body>

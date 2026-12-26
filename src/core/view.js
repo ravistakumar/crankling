@@ -73,17 +73,19 @@ export function look(report, turn, { open = 0, inside = open, tilt = open } = {}
     for (const l of all) out.push({ p: l.p, f: l.c, a: 1 });
   };
   const foot = (x, y, w) => fill(quad([x - w, y, 0], [x + w, y, 0], [x + w, y + 7, 0], [x - w, y + 7, 0]), PAPER);
-  const stills = (where) => { for (const f of m.still) if (f.where === where) { fill([flat(f.x + (f.map.box[0] + f.map.box[2]) / 2 + 2, f.y + 3, 0, Math.min(60, (f.map.box[2] - f.map.box[0]) / 2))], "#000000", 0.08); cutout(f.art, f.x, f.y, f.z); } };
-  stills("backdrop"); stills("behind");
+  let figures = 0; const tag = (make) => { const from = out.length, pop = figures++; make(); for (let i = from; i < out.length; i++) out[i].pop = pop; }; // so that the page can pop them up one by one
+  const stills = (where) => { for (const f of m.still) if (f.where === where) tag(() => { fill([flat(f.x + (f.map.box[0] + f.map.box[2]) / 2 + 2, f.y + 3, 0, Math.min(60, (f.map.box[2] - f.map.box[0]) / 2))], "#000000", 0.08); cutout(f.art, f.x, f.y, f.z); }); };
+  stills("backdrop"); stills("behind"); const rods = out.length;
   for (const [i, w] of m.works.entries()) {
     const z = m.shaft + at(report.sim[i].lift, turn); fill([flat(w.rod, 0, 0.1, STRAW + 1.4)], shade(KRAFT, 0.55));
     if (w.kind === "turn" && !w.held) { block(w.x - 6, w.x + 6, 0, CARD, 0, w.z + 6, shade(KRAFT, 1.1)); foot(w.x, 1, 6); }
     straw(w.rod, 0, w.straw.top); rod(w.rod, w.straw.top, z + w.rodLong);
   }
   for (const [i, w] of m.works.entries()) if (w.kind === "turn") { const g = angleAt(w, report.sim[i], turn) - w.mid, a = g * RAD, f = (u, v) => { const p = w.side * u; return P(w.x + p * Math.cos(a) + v * Math.sin(a), -2, w.z + v * Math.cos(a) - p * Math.sin(a)); }, r = w.arm.wide / 2, t = strokes([[w.arm.from + r, 0], [w.arm.to - r, 0]], w.arm.wide)[0]; fill([t.map((q) => f(...q))], shade(KRAFT, 0.9)); line(t.map((q) => f(...q)), dark, 0.5, 1, true); line([f(w.arm.slot[0], 0), f(w.arm.slot[1], 0)], INK, 2.6); const pz = m.shaft + at(report.sim[i].lift, turn) + w.pinUp; fill([Array.from({ length: 10 }, (_, k) => { const q = P(w.rod, -3, pz); return [q[0] + 1.6 * PIN * Math.cos(k * 0.63), q[1] + 1.6 * PIN * Math.sin(k * 0.63)]; })], "#f1d9a8"); }
-  for (const layer of [1, 2, 3]) for (const [i, w] of m.works.entries()) if (w.layer === layer) { const q = report.sim[i], turnBy = w.kind === "turn" ? angleAt(w, q, turn) : 0; cutout(w.art, w.x, w.y, w.kind === "lift" ? w.z + at(q.lift, turn) - w.cam.base : w.z, turnBy, w.kind === "spin" ? angleAt(w, q, turn) : null); }
+  for (let i = rods; i < out.length; i++) out[i].pop = figures;
+  for (const layer of [1, 2, 3]) for (const [i, w] of m.works.entries()) if (w.layer === layer) tag(() => { const q = report.sim[i], turnBy = w.kind === "turn" ? angleAt(w, q, turn) : 0; cutout(w.art, w.x, w.y, w.kind === "lift" ? w.z + at(q.lift, turn) - w.cam.base : w.z, turnBy, w.kind === "spin" ? angleAt(w, q, turn) : null); });
   stills("front");
-  return { ops: out, P, crank: { X: X + CARD, z: m.shaft, tip: [(end[0] + out2[0]) / 2, (end[1] + out2[1]) / 2], center: P(X + CARD, 0, m.shaft), kx, ky }, get bounds() { return frame(report, kx, ky); } };
+  return { ops: out, figures, P, crank: { X: X + CARD, z: m.shaft, tip: [(end[0] + out2[0]) / 2, (end[1] + out2[1]) / 2], center: P(X + CARD, 0, m.shaft), kx, ky }, get bounds() { return frame(report, kx, ky); } };
 }
 // The space the whole machine needs in this view, at every angle of the handle.
 function frame(report, kx, ky) {
