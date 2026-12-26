@@ -4,7 +4,9 @@
 
 **[Open crankling](https://ravistakumar.github.io/crankling/)** on your phone or computer. Nothing to install, no account.
 
-![A cardboard box with a handle. On top, a paper cat stretches out its paw and tips over a mug with a worried face. Then the front of the box rolls up and shows the cams, rods and levers that move them](docs/demo.gif)
+[![Someone types an idea into crankling, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a cardboard machine with a whale and a boat turns, and the box opens to show how it works. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+
+<sub>25 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/whale.json).</sub>
 
 A box, a skewer, some odd-shaped cardboard wheels, and little figures on top that jump, nod, sway or spin. These machines are called automata. The hard part is the shape of the wheels. Your AI thinks up the scene. crankling designs the works, turns them through a whole turn in small steps to see if anything jams, and prints the parts in real size.
 
@@ -13,15 +15,26 @@ A cat who tips over your mug, every single time. A judge who sleeps through the 
 ## Make one
 
 1. [Open crankling](https://ravistakumar.github.io/crankling/).
-2. Say what should happen and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+2. Say what should happen and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
 3. Paste the answer back. Turn the handle, both ways, as fast or slow as you like. Press **Open the box** to see how it works.
-4. Print the parts and build it.
+4. Press **Print the parts** and build it. Plan a weekend: the list is under [Build it](#build-it).
 
 The whole app is one file, so you can also keep it: open [`crankling.html`](crankling.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 crankling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![The crankling page: the cat machine with its front open, and three steps to make your own](docs/page.png)
+![A cardboard box with a handle. On top, a paper cat stretches out its paw and tips over a mug with a worried face. Then the front of the box rolls up and shows the cams, rods and levers that move them](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[crankling<br/>turns the handle and looks for jams]
+    C -->|good| D[Print the parts and build it]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## Build it
 
@@ -61,6 +74,9 @@ It writes the page and a preview picture, and exits with 0 when the machine work
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 The AI draws figures from simple shapes and says what each one does in one turn of the handle. This is a complete machine:
 
 ```json
@@ -84,6 +100,8 @@ The AI draws figures from simple shapes and says what each one does in one turn 
 ```
 
 Figures can bob, jump, sway, nod or spin, or follow your own list of heights or angles. The full format is in the [guide the AI reads](skills/crankling/SKILL.md), and there are eight machines to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
