@@ -146,7 +146,7 @@ const travel = trip({ shelf: mine, say: toast, request, answer: (t) => { wake();
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? report?.machine.recipe));
 let typing;
 function readAnswer() {
-  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (!load($("answer").value)) return;
+  if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; if (!load($("answer").value)) return;
   if (making) making = showMaker(false); clean(); travel.home();
   if (problems.length) { setAuto(false); setOpen(true); speed = 0; turn = report.details[0].at ?? 0; toast("Almost. Copy the fix request for your AI."); } else { top(); setOpen(false); setAuto(!calm); keepIt(); }
 }
