@@ -4,9 +4,9 @@
 
 **[Open crankling](https://ravistakumar.github.io/crankling/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into crankling, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and a cardboard machine with a whale and a boat turns, and the box opens to show how it works. Then the printed sheets slide in.](docs/film.gif)](docs/film.mp4)
+[![A cardboard cat tips over a mug when the handle turns. Someone picks a granny, makes her dance and paints the box purple. Then they type a whale that surprises a captain, tap their AI, copy its answer and paste it back, and the whale machine turns and opens to show how it works. At the end, the printed parts slide in.](docs/film.gif)](docs/film.mp4)
 
-<sub>25 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/whale.json).</sub>
+<sub>39 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/whale.json).</sub>
 
 A box, a skewer, some odd-shaped cardboard wheels, and little figures on top that jump, nod, sway or spin. These machines are called automata. The hard part is the shape of the wheels. Your AI thinks up the scene. crankling designs the works, turns them through a whole turn in small steps to see if anything jams, and prints the parts in real size.
 
@@ -16,14 +16,13 @@ A cat who tips over your mug, every single time. A judge who sleeps through the 
 
 1. [Open crankling](https://ravistakumar.github.io/crankling/).
 2. Press **Make your own**, then pick who is on the box, what they do, a color and the words. No AI needed.
-3. Or say what should happen and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Turn the handle, both ways, as fast or slow as you like. Press **Open the box** to see how it works.
-4. Press **Print the parts** and build it. Plan a weekend: the list is under [Build it](#build-it).
+3. Or say what should happen and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it.
+4. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Turn the handle, both ways, as fast or slow as you like. Press **Open the box** to see how it works.
+5. Press **Print the parts** and build it. Plan a weekend: the list is under [Build it](#build-it).
 
 The whole app is one file, so you can also keep it: open [`crankling.html`](crankling.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
 crankling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish and your last 12 machines are kept in your own browser, and one button forgets them.
-
-![A cardboard box with a handle. On top, a paper cat stretches out its paw and tips over a mug with a worried face. Then the front of the box rolls up and shows the cams, rods and levers that move them](docs/demo.gif)
 
 ## How it works
 
