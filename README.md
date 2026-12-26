@@ -1,6 +1,6 @@
 # crankling
 
-**Ask any AI for a moving cardboard machine: turn the handle and the scene comes alive.**
+**Make a moving cardboard machine, or ask any AI for one. Turn the handle and the scene comes alive.**
 
 **[Open crankling](https://ravistakumar.github.io/crankling/)** on your phone or computer. Nothing to install, no account.
 
@@ -15,13 +15,13 @@ A cat who tips over your mug, every single time. A judge who sleeps through the 
 ## Make one
 
 1. [Open crankling](https://ravistakumar.github.io/crankling/).
-2. Say what should happen and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. Turn the handle, both ways, as fast or slow as you like. Press **Open the box** to see how it works.
+2. Press **Make your own**, then pick who is on the box, what they do, a color and the words. No AI needed.
+3. Or say what should happen and press **ChatGPT**, **Claude** or **Gemini**. That copies your request and opens the chat. Paste it there and send it. The answer looks like code. That is right: copy all of it, come back and press **Paste the answer**. Turn the handle, both ways, as fast or slow as you like. Press **Open the box** to see how it works.
 4. Press **Print the parts** and build it. Plan a weekend: the list is under [Build it](#build-it).
 
 The whole app is one file, so you can also keep it: open [`crankling.html`](crankling.html) here on GitHub, press the download button, and open the saved file. It works offline.
 
-crankling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+crankling itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into. Your wish and your last 12 machines are kept in your own browser, and one button forgets them.
 
 ![A cardboard box with a handle. On top, a paper cat stretches out its paw and tips over a mug with a worried face. Then the front of the box rolls up and shows the cams, rods and levers that move them](docs/demo.gif)
 
