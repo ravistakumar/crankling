@@ -9,7 +9,7 @@ import { WHO, DOES, COLORS, TEXTS, START, cast, head, recall, score, wording } f
 import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
 import { sheets, shopping } from "./sheet.js";
 import { wake, mute, isMuted, isHeard, turning, tick, pluck, thump } from "./sound.js";
-import { send, shelfOf, trip } from "./trip.js";
+import { send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 // Without a graphics card, a canvas is only smooth when it is drawn on the processor. With one, it is the other way round.
@@ -142,12 +142,12 @@ const mode = () => document.querySelector("[name=mode]:checked").value, hints = 
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; })); $("wish").placeholder = hints.new;
 const top = () => { if (small()) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }, clean = () => history.replaceState(null, "", location.pathname + location.search);
 const request = () => mode() === "change" && report ? changePrompt($("wish").value, report.machine.recipe) : chatPrompt($("wish").value);
-const travel = trip({ shelf: mine, say: toast, request, answer: (t) => { wake(); $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
+const travel = chatTrip({ shelf: mine, say: toast, request, answer: (t) => { wake(); $("answer").value = t; readAnswer(); if (problems.length) $("trouble").scrollIntoView({ block: "center" }); } });
 $("fix").onclick = () => travel.leave(chatter() ? request() : fixPrompt(problems, failed ?? report?.machine.recipe));
 let typing;
 function readAnswer() {
   if (!$("answer").value.trim()) { failed = null; trouble("", []); return; } if (travel.own($("answer").value)) return; if (!load($("answer").value)) return;
-  if (making) making = showMaker(false); clean(); travel.home();
+  if (making) making = showMaker(false); clean(); travel.home(!problems.length);
   if (problems.length) { setAuto(false); setOpen(true); speed = 0; turn = report.details[0].at ?? 0; toast("Almost. Copy the fix request for your AI."); } else { top(); setOpen(false); setAuto(!calm); keepIt(); }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer)); $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
