@@ -21,7 +21,7 @@ const mine = shelfOf("crankling");
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const items = (ul, list) => ul.replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p })));
-const chatter = () => typeof failed === "string" && !failed.includes("{"); // ordinary chat text, not a recipe
+const chatter = () => typeof failed === "string" && !/\{\s*["\u201c\u201d]/.test(failed); // ordinary chat text, not a recipe
 function trouble(title, list, fixable = true) {
   problems = list; const box = $("trouble"); box.hidden = !list.length; $("fix").hidden = !fixable; $("fix").textContent = chatter() ? "Copy my request again" : "Copy a fix request"; box.querySelector("h3").textContent = title;
   box.querySelector("p").textContent = !fixable ? "" : chatter() ? list[0] : "That happens a lot. Copy this, and paste it into the same chat."; box.querySelector("details").hidden = chatter(); box.querySelector("details").open = !fixable; items(box.querySelector("ul"), list.slice(0, 5));
